@@ -1,0 +1,141 @@
+{
+  "info": {
+    "_postman_id": "booktix-m04-seat-holds",
+    "name": "BookTix M04 — Seat Selection and Holds",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "M04 API test request templates. Run only against an isolated disposable QA environment with synthetic accounts. Replace variables; never store real credentials in this file."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "screeningId",
+      "value": "REPLACE_WITH_QA_SCREENING_ID",
+      "type": "string"
+    },
+    {
+      "key": "seatId",
+      "value": "REPLACE_WITH_AVAILABLE_QA_SEAT_ID",
+      "type": "string"
+    },
+    {
+      "key": "holdId",
+      "value": "REPLACE_WITH_CREATED_HOLD_ID",
+      "type": "string"
+    },
+    {
+      "key": "customerCookie",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Public — Get screening seat inventory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/showtimes/{{screeningId}}/seats",
+        "description": "Use a future screening in the disposable QA database."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Inventory request returns a non-server-error response', function () { pm.expect(pm.response.code).to.be.below(500); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer — Create one-seat hold",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{customerCookie}}"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"seatIds\":[\"{{seatId}}\"]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/showtimes/{{screeningId}}/holds",
+        "description": "Requires a synthetic CUSTOMER session and valid CSRF token. Update seatIds to numeric IDs if required by the API schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Hold request is not a server error', function () { pm.expect(pm.response.code).to.be.below(500); });",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const body = pm.response.json();",
+              "  const holdId = body?.data?.holdId ?? body?.holdId;",
+              "  if (holdId !== undefined) pm.collectionVariables.set('holdId', String(holdId));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer — Release own hold",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "{{customerCookie}}"
+          },
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/holds/{{holdId}}",
+        "description": "Use the same synthetic CUSTOMER that created the hold. Verify persisted hold, hold_line and screening_seat states separately."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Release request is not a server error', function () { pm.expect(pm.response.code).to.be.below(500); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}
