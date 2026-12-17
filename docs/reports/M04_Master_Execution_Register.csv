@@ -53,4 +53,6 @@
 "M04-WB-012","White-box","High","Expiry-before-inventory call order","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-013","White-box","Critical","Atomic transaction rollback","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-014","White-box","Critical","Concurrent lock and serialization behavior","NOT RUN","","","","","","","PASS — concurrentCustomersCannotHoldTheSameSeat; two-thread independent transaction integration test; QA run 50175797943; coverage metrics not measured"
-"M04-API-021","API","High","Create hold while cinema branch is inactive","REPRODUCED (DEV CI)","","","","","","","CONFIRMED — expected HTTP 404, actual HTTP 200; DEV run 50176686849 attempt 2; QA issue #7 / DEV issue #12. Post-fix retest pending."
+"M04-API-021","API","High","Create hold while cinema branch is inactive","RETEST PENDING","","","","","","","Pre-fix reproduced (expected 404, actual 200; DEV run 50176686849). DEV fix PR #13 and expanded four-parent test PR #14 merged. QA isolated retest pending."
+"M04-BB-021","Black-box","High","Inactive screen/branch/city/movie hold eligibility","NOT RUN","","","","","","","Not covered by isolated integration workflow as independent black-box execution; QA issue #7"
+"M04-WB-015","White-box","High","create() active parent eligibility predicates","NOT RUN","","","","","","","Four predicate outcomes covered by DEV integration tests; measured branch coverage not available; QA issue #7"
