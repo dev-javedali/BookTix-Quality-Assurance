@@ -9,7 +9,8 @@ Active and retained QA branches as of the B07 merge:
 | `main` | `085c210` | — | Current integration branch; QA-007 defect report and M04 evidence follow-up merged |
 | `qa/api-testing` | `549e7b2` | #3, #5, #6 (merged) | Retained — M04 API suite, pinned isolated PostgreSQL QA workflow, 26-test QA pass, mapped execution register and status report |
 | `qa/black-box-testing` | `4481a61` | #1 (merged) | Retained — M04 black-box cases added; independent execution remains pending |
-| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |\n| `qa/seat-holds` | `7831dfd` | Not created — owner creates PR | M05 API, black-box, white-box, traceability and execution register prepared; execution pending DEV candidate |
+| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |
+| `qa/seat-holds` | `7831dfd` | Not created — owner creates PR | M05 API, black-box, white-box, traceability and execution register prepared; execution pending DEV candidate |
 | `qa/defect-007-inactive-branch-holds` | `43ee060` | #8 (open; user review/merge pending) | QA-007 closed; latest branch CI pending; final isolated retest passed 30/30; defect evidence and cross-repository workflow documented |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
