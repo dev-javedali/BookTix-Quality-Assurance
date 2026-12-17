@@ -7,9 +7,9 @@ Active and retained QA branches as of the B07 merge:
 | Branch | Latest commit | Pull request | Status |
 |---|---|---|---|
 | `main` | `472ca15` | — | Current integration branch |
-| `qa/api-testing` | `f1f12cf` | None identified | Retained — M04 API suite, Postman collection, runbook, traceability, execution register and QA report added |
+| `qa/api-testing` | `5bea239` | #3 (draft) | Retained — M04 API suite, verified Postman auth/CSRF flow, runbook, traceability, execution register and QA report added |
 | `qa/black-box-testing` | `4481a61` | #1 | Open — M04 black-box cases added |
-| `qa/white-box-testing` | `b336cde` | None identified | Retained — M04 white-box control-flow cases added |
+| `qa/white-box-testing` | `b336cde` | #4 (draft) | Retained — M04 white-box control-flow cases added |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
@@ -55,3 +55,5 @@ No existing Branch Management Policy text or document was present in the reposit
 | Acceptance | Not signed off; do not start M05 until independent QA evidence and approval are recorded |
 
 The M04 traceability document is feature-level only. Exact SRS requirement IDs must be checked against the approved SRS before claiming full RTM coverage.
+
+M04 QA design PRs: [API testing #3](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/3) and [White-box testing #4](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/4) are open as drafts for review. Existing [Black-box PR #1](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/1) remains open and now includes the M04 scenarios.
