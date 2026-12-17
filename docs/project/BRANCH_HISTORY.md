@@ -8,8 +8,8 @@ Active and retained QA branches as of the B07 merge:
 |---|---|---|---|
 | `main` | `472ca15` | — | Current integration branch |
 | `qa/api-testing` | `3a2eab9` | #3 (merged) | Retained — M04 API suite, Postman session-CSRF flow, isolated PostgreSQL QA workflow, 22-test QA pass, mapped execution register, runbook, traceability and status report |
-| `qa/black-box-testing` | `4481a61` | #1 | Open — M04 black-box cases added |
-| `qa/white-box-testing` | `b336cde` | #4 (draft) | Retained — M04 white-box control-flow cases added |
+| `qa/black-box-testing` | `4481a61` | #1 (merged) | Retained — M04 black-box cases added; independent execution remains pending |
+| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow cases added; branch coverage measurement remains pending |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
