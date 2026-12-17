@@ -20,7 +20,7 @@
 | M04-WB-012 | seats() call order | Inventory read occurs after expiry | Expiry cleanup precedes returned inventory | No stale expired HELD state returned | Call-order verification | NOT RUN |
 | M04-WB-013 | transaction rollback | Failure part-way through multi-seat create | Entire transaction rolls back | Successful operation persists all requested rows | Atomicity / rollback | NOT RUN |
 | M04-WB-014 | concurrency / row locking | Two transactions contend for same screening/seat | One transaction acquires effective reservation | Competing transaction sees conflict after lock | Race and serialization behavior | NOT RUN |
-| M04-WB-015 | create() parent eligibility | Screen, branch, city and movie are active | Eligible screening continues to seat locking | Any inactive parent entity rejects the hold | Active/inactive predicates and no mutation | NOT RUN |
+| M04-WB-015 | create() parent eligibility | Screen, branch, city and movie are active | Eligible screening continues to seat locking | Independently deactivate each parent entity and verify rejection | All four active/inactive predicates and no mutation | NOT RUN |
 
 ## Required evidence
 - Test ID and source commit SHA.
