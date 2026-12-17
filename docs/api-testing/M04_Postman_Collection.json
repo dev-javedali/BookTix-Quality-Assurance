@@ -78,7 +78,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"seatIds\":[\"{{seatId}}\"]}",
+          "raw": "{\"seatIds\":[{{seatId}}]}",
           "options": {
             "raw": {
               "language": "json"
