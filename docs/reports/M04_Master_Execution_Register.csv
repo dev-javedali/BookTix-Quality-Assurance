@@ -53,4 +53,4 @@
 "M04-WB-012","White-box","High","Expiry-before-inventory call order","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-013","White-box","Critical","Atomic transaction rollback","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-014","White-box","Critical","Concurrent lock and serialization behavior","NOT RUN","","","","","","","PASS — concurrentCustomersCannotHoldTheSameSeat; two-thread independent transaction integration test; QA run 50175797943; coverage metrics not measured"
-"M04-API-021","API","High","Create hold while cinema branch is inactive","FAIL (pre-fix reproduction)","","","","","","","CONFIRMED — expected HTTP 404, actual HTTP 200; DEV run 50176686849 attempt 2; QA issue #7 / DEV issue #12. Post-fix retest pending."
+"M04-API-021","API","High","Create hold while cinema branch is inactive","REPRODUCED (DEV CI)","","","","","","","CONFIRMED — expected HTTP 404, actual HTTP 200; DEV run 50176686849 attempt 2; QA issue #7 / DEV issue #12. Post-fix retest pending."
