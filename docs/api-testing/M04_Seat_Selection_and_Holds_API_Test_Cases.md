@@ -39,7 +39,8 @@ Use a disposable QA database only, synthetic Customer A/B accounts, and a future
 | M04-API-017 | Price snapshot and total | Line prices and total match screening price × seats | High | NOT RUN |
 | M04-API-018 | Refresh inventory after state changes | API reflects persisted state | High | NOT RUN |
 | M04-API-019 | DELETE expired hold before any inventory GET | Hold remains EXPIRED; lines RELEASED; seat AVAILABLE | Critical | NOT RUN |
-| M04-API-020 | Compare expiry with DB clock | Approximately eight-minute lifetime | Medium | NOT RUN |\n| M04-API-021 | Create hold while cinema branch is inactive | 404/unavailable; no hold rows or inventory mutation | High | NOT RUN |
+| M04-API-020 | Compare expiry with DB clock | Approximately eight-minute lifetime | Medium | NOT RUN |
+| M04-API-021 | Create hold while cinema branch is inactive | 404/unavailable; no hold rows or inventory mutation | High | NOT RUN |
 
 ## Execution evidence template
 | Field | Value |
