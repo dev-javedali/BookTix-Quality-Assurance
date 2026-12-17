@@ -18,13 +18,14 @@
 - Regression focus: direct DELETE after hold expiry must leave hold EXPIRED, hold lines RELEASED and seat AVAILABLE.
 
 ### Independent QA status
-No separate QA application URL/runtime or disposable QA database was supplied/available for this work. Therefore API, UI/black-box, concurrency, role/CSRF and DB-state assertions have NOT RUN. DEV CI is not independent QA evidence.
+A QA-owned GitHub Actions workflow has now been added. Run [50173327315](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50173327315) is executing the M04 CinemaIntegrationTests against a newly created disposable PostgreSQL 17 database. This is a separate QA pipeline execution of the application's integration regression suite, not an external deployed staging environment. API, UI/black-box, exploratory and independent concurrency scenarios remain NOT RUN until their environment and evidence are available.
 
 ### Remaining acceptance blockers
-1. Provision a separate disposable QA deployment/database and synthetic CUSTOMER A/B plus admin test accounts.
-2. Execute all Critical and High API/black-box/white-box cases and attach evidence.
-3. Verify concurrency and expiry boundaries.
-4. Log, fix and retest any defects.
-5. QA lead signs the final report.
+1. Review and retain the QA-owned isolated PostgreSQL regression run and its uploaded Surefire report artifacts when it completes.
+2. Provision a separate disposable QA deployment/database and synthetic CUSTOMER A/B plus admin test accounts.
+3. Execute all Critical and High API/black-box/white-box cases and attach evidence.
+4. Verify concurrency and expiry boundaries.
+5. Log, fix and retest any defects.
+6. QA lead signs the final report.
 
 **Decision: M04 remains open. Do not start M05 until independent QA evidence and sign-off are complete.**
