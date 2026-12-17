@@ -1,6 +1,6 @@
 # M04 White-Box Test Design — Seat Selection and Temporary Holds
 
-**DEV baseline:** BookTix-Application main `38cf5881b082b77356f256ff140a5cbd84131a62`.  
+**DEV baseline:** BookTix-Application main `4ff7c6cf936aa1696f564827a2f798f53db8462c`.  
 **Execution status:** DESIGN ONLY / NOT RUN. Branch and condition coverage must be demonstrated by an isolated QA run; source inspection and DEV CI are not independent QA execution.
 
 ## Control-flow / branch test matrix
@@ -19,7 +19,7 @@
 | M04-WB-011 | expire() hold update | ACTIVE hold and expires_at <= DB now() | Hold becomes EXPIRED | Unexpired/non-active hold unchanged | Boundary and both branches | NOT RUN |
 | M04-WB-012 | seats() call order | Inventory read occurs after expiry | Expiry cleanup precedes returned inventory | No stale expired HELD state returned | Call-order verification | NOT RUN |
 | M04-WB-013 | transaction rollback | Failure part-way through multi-seat create | Entire transaction rolls back | Successful operation persists all requested rows | Atomicity / rollback | NOT RUN |
-| M04-WB-014 | concurrency / row locking | Two transactions contend for same screening/seat | One transaction acquires effective reservation | Competing transaction sees conflict after lock | Race and serialization behavior | NOT RUN |
+| M04-WB-014 | concurrency / row locking | Two transactions contend for same screening/seat | One transaction acquires effective reservation | Competing transaction sees conflict after lock | Race and serialization behavior | NOT RUN |\n| M04-WB-015 | create() parent eligibility | Screen, branch, city and movie are active | Eligible screening continues to seat locking | Any inactive parent entity rejects the hold | Active/inactive predicates and no mutation | NOT RUN |
 
 ## Required evidence
 - Test ID and source commit SHA.
