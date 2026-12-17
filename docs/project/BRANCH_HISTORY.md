@@ -13,7 +13,9 @@ Active and retained QA branches as of the B07 merge:
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
-| `qa/defect-007-inactive-branch-holds` | in progress | QA issue #7 / DEV issue #12 | Active — reproduce and track inactive-branch hold eligibility defect, extend API/black-box/white-box design and update defect log |\n\n## Completed Branch Records
+| `qa/defect-007-inactive-branch-holds` | in progress | QA issue #7 / DEV issue #12 | Active — reproduce and track inactive-branch hold eligibility defect, extend API/black-box/white-box design and update defect log |
+
+## Completed Branch Records
 
 ### B07 — Initial Application Build and QA Smoke Verification
 
@@ -60,4 +62,14 @@ The M04 traceability document is feature-level only. Exact SRS requirement IDs m
 QA-owned isolated regression: [run 50174090433](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433) passed 21 CinemaIntegrationTests with 0 failures, 0 errors and 0 skipped against disposable PostgreSQL 17. Artifact: [Surefire reports](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433/artifacts/17170608826). External staging/browser/API testing, simultaneous HTTP concurrency testing and QA sign-off remain outstanding. A service-layer two-transaction concurrency test passed in DEV CI and the QA-owned pinned rerun [50174771916](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174771916): 22 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped. Artifact: [Surefire reports](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174771916/artifacts/17172162116).
 
 M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/1) (`77d1e98`), [API #3](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/3) (`781db60`), [White-box #4](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/4) (`5a53a19`), and [API evidence follow-up #5](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/5) (`c472c73`). Existing [Black-box PR #1](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/1) remains open and now includes the M04 scenarios.
-\n\n### M04 Defect QA-007 — Inactive parent entity eligibility\n\n| Field | Record |\n|---|---|\n| QA issue | [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) |\n| DEV issue | [#12](https://github.com/dev-javedali/BookTix-Application/issues/12) |\n| QA branch | `qa/defect-007-inactive-branch-holds` |\n| DEV branch | `fix/M04-inactive-parent-hold-eligibility` |\n| Status | Open — regression run and independent QA retest pending |\n
+
+
+### M04 Defect QA-007 — Inactive parent entity eligibility
+
+| Field | Record |
+|---|---|
+| QA issue | [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) |
+| DEV issue | [#12](https://github.com/dev-javedali/BookTix-Application/issues/12) |
+| QA branch | `qa/defect-007-inactive-branch-holds` |
+| DEV branch | `fix/M04-inactive-parent-hold-eligibility` |
+| Status | Open — regression run and independent QA retest pending |
