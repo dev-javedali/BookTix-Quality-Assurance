@@ -7,7 +7,7 @@ Active and retained QA branches as of the B07 merge:
 | Branch | Latest commit | Pull request | Status |
 |---|---|---|---|
 | `main` | `472ca15` | — | Current integration branch |
-| `qa/api-testing` | `da1d955` | #3 (draft) | Retained — M04 API suite, Postman session-CSRF flow, isolated PostgreSQL QA workflow, runbook, traceability, execution register and status report added |
+| `qa/api-testing` | `563c0a2` | #3 (draft) | Retained — M04 API suite, Postman session-CSRF flow, isolated PostgreSQL QA workflow, 21-test QA pass, runbook, traceability, execution register and status report added |
 | `qa/black-box-testing` | `4481a61` | #1 | Open — M04 black-box cases added |
 | `qa/white-box-testing` | `b336cde` | #4 (draft) | Retained — M04 white-box control-flow cases added |
 
@@ -56,5 +56,7 @@ No existing Branch Management Policy text or document was present in the reposit
 | Acceptance | Not signed off; do not start M05 until independent QA evidence and approval are recorded |
 
 The M04 traceability document is feature-level only. Exact SRS requirement IDs must be checked against the approved SRS before claiming full RTM coverage.
+
+QA-owned isolated regression: [run 50174090433](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433) passed 21 CinemaIntegrationTests with 0 failures, 0 errors and 0 skipped against disposable PostgreSQL 17. Artifact: [Surefire reports](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433/artifacts/17170608826). External staging/browser/API testing, dedicated concurrency testing and QA sign-off remain outstanding.
 
 M04 QA PRs: [API testing #3](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/3) and [White-box testing #4](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/4) are open as drafts for review. Existing [Black-box PR #1](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/1) remains open and now includes the M04 scenarios.
