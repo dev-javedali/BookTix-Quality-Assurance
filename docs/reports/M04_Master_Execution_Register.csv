@@ -52,4 +52,4 @@
 "M04-WB-011","White-box","Critical","Hold expiry status update","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-012","White-box","High","Expiry-before-inventory call order","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
 "M04-WB-013","White-box","Critical","Atomic transaction rollback","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
-"M04-WB-014","White-box","Critical","Concurrent lock and serialization behavior","NOT RUN","","","","","","","NOT COVERED BY CURRENT AUTOMATED INTEGRATION SUITE"
+"M04-WB-014","White-box","Critical","Concurrent lock and serialization behavior","NOT RUN","","","","","","","PASS — concurrentCustomersCannotHoldTheSameSeat; two-thread independent transaction integration test in DEV PR #10; QA pinned rerun 50174771916 pending. HTTP-level concurrency and measured branch coverage not established."
