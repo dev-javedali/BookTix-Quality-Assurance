@@ -12,9 +12,9 @@
 - Frontend build and lint: passed.
 
 ### QA design artifacts
-- API cases: 20 scenarios.
-- Black-box cases: 20 scenarios.
-- White-box cases: 14 branch/condition scenarios.
+- API cases: 21 scenarios (including API-021 inactive-parent eligibility).
+- Black-box cases: 21 scenarios (including BB-021 inactive-parent eligibility; independent external execution remains NOT RUN).
+- White-box cases: 15 branch/condition scenarios (including WB-015; measured branch coverage remains pending).
 - Regression focus: direct DELETE after hold expiry must leave hold EXPIRED, hold lines RELEASED and seat AVAILABLE.
 
 ### Independent QA status
