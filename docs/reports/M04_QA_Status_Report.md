@@ -43,4 +43,14 @@ A QA-owned GitHub Actions workflow has now been added. Initial run [50173327315]
 - Extended assertions for the eight-minute expiry window and persisted hold-line price snapshot.
 - DEV CI [50175407620](https://github.com/dev-javedali/BookTix-Application/actions/runs/50175407620) passed: 63 backend tests total; 26 CinemaIntegrationTests; 0 failures, 0 errors, 0 skipped; frontend lint/build passed. Post-merge main CI [50175762380](https://github.com/dev-javedali/BookTix-Application/actions/runs/50175762380) also passed: 63 backend tests, including 26 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; frontend lint/build passed.
 - QA-owned isolated rerun [50175797943](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50175797943) **passed** against pinned DEV merge `4ff7c6cf936aa1696f564827a2f798f53db8462c` and disposable PostgreSQL 17: 26 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; Maven BUILD SUCCESS. Surefire artifact: [17173605038](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50175797943/artifacts/17173605038).
-\n\n### Defect QA-007 — inactive cinema branch accepts direct hold request\n- QA issue: [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) — OPEN.\n- DEV tracking issue: [#12](https://github.com/dev-javedali/BookTix-Application/issues/12).\n- Priority: High.\n- Finding: public inventory filters inactive screen/branch/city/movie records, but the original hold-creation eligibility query checked only the screening status and start time.\n- Added test design: M04-API-021, M04-BB-021 and M04-WB-015.\n- DEV regression test and fix are in progress on `fix/M04-inactive-parent-hold-eligibility`.\n- QA reproduction and post-fix independent QA rerun are pending. Keep QA issue open until a passing QA-owned rerun is reviewed.\n
+
+
+### Defect QA-007 — inactive cinema branch accepts direct hold request
+- QA issue: [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) — OPEN.
+- DEV tracking issue: [#12](https://github.com/dev-javedali/BookTix-Application/issues/12).
+- Priority: High.
+- Finding: public inventory filters inactive screen/branch/city/movie records, but the original hold-creation eligibility query checked only the screening status and start time.
+- Added test design: M04-API-021, M04-BB-021 and M04-WB-015.
+- Reproduction confirmed: expected HTTP 404, actual HTTP 200; run [50176686849](https://github.com/dev-javedali/BookTix-Application/actions/runs/50176686849), attempt 2.
+- Test-first commit: `103e80a717f1d8f8e439e7607d6eb84dee463269`; fix commit: `c3351b1f05165fc078a9b768d18e330a1acd38db` on `fix/M04-inactive-parent-hold-eligibility`.
+- DEV fix CI rerun and QA-owned independent retest are pending. Keep QA issue open until a passing QA-owned rerun is reviewed.
