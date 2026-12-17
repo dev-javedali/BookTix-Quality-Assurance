@@ -74,6 +74,7 @@ jobs:
           POSTGRES_DB: booktix_m04_qa
           POSTGRES_USER: booktix_qa
           POSTGRES_PASSWORD: m04_isolated_ci_password
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/booktix_m04_qa
         run: bash ./mvnw -B -Dtest=CinemaIntegrationTests clean verify
 
       - name: Upload M04 test reports
