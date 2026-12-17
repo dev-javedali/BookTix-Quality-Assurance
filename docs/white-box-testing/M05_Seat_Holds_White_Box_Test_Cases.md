@@ -19,3 +19,49 @@
 | M05-WB-012 | release() state handling | active vs expired vs released vs foreign | Hold lifecycle variants | Correct release/expiry response; no cross-owner mutation | NOT RUN |
 
 Branch/condition coverage must be measured from the actual final code and reported separately from test count. Do not infer 100% coverage from the existence of these cases.
+
+
+## Control-flow graphs (CFG design)
+
+### CFG-M05-01 — Create hold
+
+```mermaid
+flowchart TD
+    A[Receive customer and seat IDs] --> B{IDs valid, unique, 1–12?}
+    B -- No --> X[Reject 400; no mutation]
+    B -- Yes --> C[Lock eligible future screening]
+    C --> D{Screening and parent entities active?}
+    D -- No --> Y[Reject unavailable]
+    D -- Yes --> E[Expire stale holds]
+    E --> F[Lock requested inventory rows]
+    F --> G{Every seat exists, active and AVAILABLE?}
+    G -- No --> Z[Reject conflict; rollback all]
+    G -- Yes --> H[Compute LEAST DB now + 600 sec, show start]
+    H --> I[Insert hold and hold lines]
+    I --> J[Mark all seats HELD]
+    J --> K[Return hold ID, expiry, total and seat IDs]
+```
+
+### CFG-M05-02 — Replace hold
+
+```mermaid
+flowchart TD
+    A[Receive owner, hold ID and new seat IDs] --> B{IDs valid, unique, 1–12?}
+    B -- No --> X[Reject 400; no mutation]
+    B -- Yes --> C[Resolve owner hold and lock screening]
+    C --> D{Show active and not started?}
+    D -- No --> E[Expire if due; reject unavailable]
+    D -- Yes --> F[Expire stale holds]
+    F --> G[Lock owner hold row]
+    G --> H{Hold ACTIVE and before original expiry?}
+    H -- No --> I[Reject; preserve terminal state]
+    H -- Yes --> J[Lock and validate every requested seat]
+    J --> K{All seats available or already held by this hold?}
+    K -- No --> L[Reject; transaction rollback]
+    K -- Yes --> M[Release removed seats and lines]
+    M --> N[Insert added lines and mark added seats HELD]
+    N --> O[Keep hold ID, created_at and expires_at unchanged]
+    O --> P[Return updated selection and remaining deadline]
+```
+
+CFGs are design artifacts. Update them if the implementation control flow changes; measured branch coverage must come from an actual coverage report.
