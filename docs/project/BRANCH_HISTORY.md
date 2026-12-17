@@ -7,7 +7,7 @@ Active and retained QA branches as of the B07 merge:
 | Branch | Latest commit | Pull request | Status |
 |---|---|---|---|
 | `main` | `472ca15` | — | Current integration branch |
-| `qa/api-testing` | `cb687d5` | None identified | Retained — M04 API suite, Postman collection, runbook, traceability and QA report added |
+| `qa/api-testing` | `f1f12cf` | None identified | Retained — M04 API suite, Postman collection, runbook, traceability, execution register and QA report added |
 | `qa/black-box-testing` | `4481a61` | #1 | Open — M04 black-box cases added |
 | `qa/white-box-testing` | `b336cde` | None identified | Retained — M04 white-box control-flow cases added |
 
