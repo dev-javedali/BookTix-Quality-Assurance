@@ -1,0 +1,219 @@
+{
+  "info": {
+    "_postman_id": "booktix-m04-seat-holds",
+    "name": "BookTix M04 — Seat Selection and Holds",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "M04 API test request templates based on DEV controller/security source. Run only against isolated disposable QA with synthetic accounts. Postman cookie jar retains JSESSIONID automatically. CSRF uses HttpSessionCsrfTokenRepository and X-CSRF-TOKEN header. Never store real credentials."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "screeningId",
+      "value": "REPLACE_WITH_QA_SCREENING_ID",
+      "type": "string"
+    },
+    {
+      "key": "seatId",
+      "value": "REPLACE_WITH_AVAILABLE_QA_SEAT_ID",
+      "type": "string"
+    },
+    {
+      "key": "holdId",
+      "value": "REPLACE_WITH_CREATED_HOLD_ID",
+      "type": "string"
+    },
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customerEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customerPassword",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 — Obtain pre-login CSRF token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/csrf",
+        "description": "Creates/uses QA session and obtains CSRF token. Postman cookie jar stores JSESSIONID."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CSRF token endpoint succeeds', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('csrfToken', body.data);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 — Login synthetic CUSTOMER",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "description": "Use a verified synthetic CUSTOMER account. Postman cookie jar should retain the session cookie from the response. Do not save real passwords in shared collection."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login does not return a server error', function () { pm.expect(pm.response.code).to.be.below(500); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 — Refresh authenticated CSRF token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/csrf",
+        "description": "Fetch after login so the token belongs to the authenticated session."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authenticated CSRF token issued', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('csrfToken', body.data);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 — Public: Get screening seat inventory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/showtimes/{{screeningId}}/seats",
+        "description": "Use a future screening in the disposable QA database."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Inventory request does not return a server error', function () { pm.expect(pm.response.code).to.be.below(500); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 — Customer: Create one-seat hold",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"seatIds\":[{{seatId}}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/showtimes/{{screeningId}}/holds",
+        "description": "seatId must be a numeric DB seat ID. Expected successful payload is ApiResponse.data with holdId, expiresAt, total and seats."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Hold request does not return a server error', function () { pm.expect(pm.response.code).to.be.below(500); });",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              " const body = pm.response.json();",
+              " if (body.data && body.data.holdId !== undefined) pm.collectionVariables.set('holdId', String(body.data.holdId));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 — Customer: Release own hold",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/holds/{{holdId}}",
+        "description": "Use the same synthetic CUSTOMER session. Verify persisted seat_hold, hold_line and screening_seat states independently."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Release request does not return a server error', function () { pm.expect(pm.response.code).to.be.below(500); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}

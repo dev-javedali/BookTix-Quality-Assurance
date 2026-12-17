@@ -1,0 +1,30 @@
+# M04 QA Status Report — Seat Selection and Temporary Holds
+
+## Status: DEV VERIFIED; INDEPENDENT QA NOT EXECUTED; NOT SIGNED OFF
+
+### Development evidence
+- M04 implementation merge: `1b0041c27f4a696773019031b1aa869f9a2a1f82`.
+- Expired-hold correction: [PR #8](https://github.com/dev-javedali/BookTix-Application/pull/8), merge `c688ac62bf42e7af50c1fbbc76ad80f52a1d3a79`.
+- Correction CI: [50170160307](https://github.com/dev-javedali/BookTix-Application/actions/runs/50170160307) — backend and frontend passed.
+- Post-merge CI: [50170568035](https://github.com/dev-javedali/BookTix-Application/actions/runs/50170568035) — backend and frontend passed.
+- Main CI: [50170921672](https://github.com/dev-javedali/BookTix-Application/actions/runs/50170921672) — success, commit `38cf5881b082b77356f256ff140a5cbd84131a62`.
+- Backend: 55 tests, 0 failures, 0 errors, 0 skipped; CinemaIntegrationTests: 18 tests, 0 failures.
+- Frontend build and lint: passed.
+
+### QA design artifacts
+- API cases: 20 scenarios.
+- Black-box cases: 20 scenarios.
+- White-box cases: 14 branch/condition scenarios.
+- Regression focus: direct DELETE after hold expiry must leave hold EXPIRED, hold lines RELEASED and seat AVAILABLE.
+
+### Independent QA status
+A QA-owned GitHub Actions workflow has now been added. Initial run [50173327315](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50173327315) exposed a QA workflow configuration mismatch: the application test profile's datasource URL defaults to `booktix_b06_test`, while the QA job created `booktix_m04_qa`. The workflow was corrected to explicitly set `SPRING_DATASOURCE_URL` to the isolated `booktix_m04_qa` database. Corrected rerun [50173622974](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50173622974) completed successfully: 18 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; Maven BUILD SUCCESS. The Surefire report artifact is [17171207838](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50173622974/artifacts/17171207838). After the HTTP-level regression tests were added and merged to DEV as [PR #9](https://github.com/dev-javedali/BookTix-Application/pull/9) (merge `b272df39f1120968625485992e1fbca455607fe2`), pinned-source QA rerun [50174090433](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433) **passed** against the disposable PostgreSQL 17 database: 21 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; Maven BUILD SUCCESS. Surefire artifact: [17170608826](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174090433/artifacts/17170608826). The corresponding DEV branch verification [50173761824](https://github.com/dev-javedali/BookTix-Application/actions/runs/50173761824) passed: 58 backend tests total, including 21 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; frontend build/lint also passed. Post-merge main CI is tracked separately. This is a separate QA pipeline execution of the application's integration regression suite against its disposable PostgreSQL database, not an external deployed staging environment. API, UI/black-box, exploratory and independent concurrency scenarios remain NOT RUN until their environment and evidence are available.
+
+### Remaining acceptance blockers
+1. Provision a separate disposable QA deployment/database and synthetic CUSTOMER A/B plus admin test accounts.
+3. Execute all Critical and High API/black-box/white-box cases and attach evidence.
+4. Verify concurrency and expiry boundaries.
+5. Log, fix and retest any defects.
+6. QA lead signs the final report.
+
+**Decision: M04 remains open. Do not start M05 until independent QA evidence and sign-off are complete.**

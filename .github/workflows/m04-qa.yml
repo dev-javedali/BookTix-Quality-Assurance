@@ -1,0 +1,87 @@
+name: BookTix M04 QA Verification
+
+on:
+  push:
+    branches:
+      - qa/api-testing
+    paths:
+      - ".github/workflows/m04-qa.yml"
+      - "docs/api-testing/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: booktix-m04-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  m04-backend-regression:
+    name: M04 Backend Regression — Isolated PostgreSQL
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: booktix_qa_admin
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: m04_isolated_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U booktix_qa -d booktix_qa_admin"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout QA repository
+        uses: actions/checkout@v5
+
+      - name: Checkout application source
+        uses: actions/checkout@v5
+        with:
+          repository: dev-javedali/BookTix-Application
+          ref: b272df39f1120968625485992e1fbca455607fe2
+          path: application
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: application/backend/pom.xml
+
+      - name: Create dedicated disposable QA test database
+        env:
+          PGPASSWORD: m04_isolated_ci_password
+        run: |
+          set -euo pipefail
+          psql --no-password -h localhost -p 5432 -U booktix_qa -d booktix_qa_admin \
+            -v ON_ERROR_STOP=1 -c "CREATE DATABASE booktix_m04_qa;"
+          actual="$(psql --no-password -h localhost -p 5432 -U booktix_qa -d booktix_m04_qa \
+            -Atqc 'SELECT current_database();')"
+          test "$actual" = "booktix_m04_qa"
+          echo "Verified isolated database: $actual"
+
+      - name: Run M04 cinema integration regression suite
+        working-directory: application/backend
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_DB: booktix_m04_qa
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: m04_isolated_ci_password
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/booktix_m04_qa
+        run: bash ./mvnw -B -Dtest=CinemaIntegrationTests clean verify
+
+      - name: Upload M04 test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m04-qa-surefire-reports
+          path: application/backend/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 30
