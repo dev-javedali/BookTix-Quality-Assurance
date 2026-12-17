@@ -3,10 +3,10 @@ name: BookTix M04 QA Verification
 on:
   push:
     branches:
-      - qa/api-testing
+      - 'qa/**'
     paths:
       - ".github/workflows/m04-qa.yml"
-      - "docs/api-testing/**"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
