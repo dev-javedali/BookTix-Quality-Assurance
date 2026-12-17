@@ -13,9 +13,9 @@
 | M05-BB-006 | 600-second boundary | Attempt replacement exactly at deadline | Hold expired; replacement rejected | Critical | NOT RUN |
 | M05-BB-007 | 601-second boundary | Refresh inventory after deadline | All held seats available | Critical | NOT RUN |
 | M05-BB-008 | Earlier show-start cutoff | Hold a show starting in less than 10 minutes | Hold expires at show start, not ten minutes later | Critical | NOT RUN |
-| M05-BB-009 | Show already started | Attempt to create or replace a hold | Request rejected; no active hold/inventory mutation | Critical | NOT RUN |
+| M05-BB-009 | Show already started | Attempt to create or replace a hold | Request rejected after expiry cleanup commits; no active hold/inventory mutation | Critical | RETEST PENDING |
 | M05-BB-010 | Concurrent customers | Two customers submit the same seat simultaneously | Exactly one wins; no double hold | Critical | NOT RUN |
 | M05-BB-011 | Owner isolation | Customer B tries to replace customer A's hold | No disclosure or mutation of A's hold | High | NOT RUN |
 | M05-BB-012 | Timer presentation | Open seat selection and replace seats | UI countdown uses server expiry and does not reset | High | NOT RUN |
 
-No case is marked PASS until executed against a named candidate build with evidence.
+Initial QA candidate run found expiry-cleanup rollback defects; corrected candidate retest is pending. No case is marked PASS until executed against a named candidate build with evidence.
