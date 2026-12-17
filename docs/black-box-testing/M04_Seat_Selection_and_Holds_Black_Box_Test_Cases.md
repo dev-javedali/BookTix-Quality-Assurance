@@ -1,6 +1,7 @@
 # M04 Black-Box Test Design — Seat Selection and Temporary Holds
 
-**DEV baseline:** BookTix-Application main `38cf5881b082b77356f256ff140a5cbd84131a62`.  
+**Pre-fix DEV baseline:** BookTix-Application main `4ff7c6cf936aa1696f564827a2f798f53db8462c`.  
+**Post-fix DEV target:** PR [#14](https://github.com/dev-javedali/BookTix-Application/pull/14), merge `3be08c52bb3ba5a8c83967a50e676a34df4c8045`.  
 **Execution status:** NOT RUN — independent QA deployment is not available. This is a design artifact, not evidence of passing tests.
 
 ## Techniques
@@ -32,6 +33,7 @@
 | M04-BB-018 | Ownership | Customer A releases Customer B hold | Denied/not found; B hold unchanged | Critical | NOT RUN |
 | M04-BB-019 | Concurrency | Customer A and B request same seat simultaneously | Only one hold succeeds | Critical | NOT RUN |
 | M04-BB-020 | Time boundary | Check hold expiry timestamp | Approximately eight minutes | Medium | NOT RUN |
+| M04-BB-021 | Eligibility | Deactivate screen, branch, city or movie after scheduling a future show; POST a hold directly | Rejected as unavailable; no hold or inventory mutation | High | NOT RUN |
 
 ## Execution evidence
 For each case capture environment, synthetic account/role, request, response, UTC timestamp, before/after seat and hold state, PASS/FAIL/BLOCKED result, evidence link and defect ID.

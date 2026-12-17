@@ -3,10 +3,10 @@ name: BookTix M04 QA Verification
 on:
   push:
     branches:
-      - qa/api-testing
+      - 'qa/**'
     paths:
       - ".github/workflows/m04-qa.yml"
-      - "docs/api-testing/**"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: dev-javedali/BookTix-Application
-          ref: 4ff7c6cf936aa1696f564827a2f798f53db8462c
+          ref: 3be08c52bb3ba5a8c83967a50e676a34df4c8045
           path: application
 
       - name: Set up Java 21
