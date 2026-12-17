@@ -71,5 +71,5 @@ M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Qualit
 | QA issue | [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) |
 | DEV issue | [#12](https://github.com/dev-javedali/BookTix-Application/issues/12) |
 | QA branch | `qa/defect-007-inactive-branch-holds` |
-| DEV branch | `fix/M04-inactive-parent-hold-eligibility` |
-| Status | Open — regression run and independent QA retest pending |
+| DEV branch | `fix/M04-inactive-parent-hold-eligibility` plus `test/M04-inactive-parent-eligibility-matrix` |
+| DEV fix | [PR #13](https://github.com/dev-javedali/BookTix-Application/pull/13), merge `87e6240a20065e5f76d2ef1fa58d060e4f5d4f44` |\n| Expanded matrix | [PR #14](https://github.com/dev-javedali/BookTix-Application/pull/14), merge `3be08c52bb3ba5a8c83967a50e676a34df4c8045` |\n| Status | DEV fixed; expanded QA-owned isolated retest pending |
