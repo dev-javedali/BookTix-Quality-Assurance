@@ -10,7 +10,10 @@ Test design and repository artifacts are committed. Independent QA execution has
 - A future scheduled screening with known seat IDs, prices, and a mixture of AVAILABLE, HELD, BOOKED and BLOCKED seats.
 - Ability to inspect QA database state read-only or through approved test fixtures.
 - QA logs and evidence storage location.
-- Confirm the application’s actual CSRF cookie/header conventions and request/response DTOs before using the Postman collection.
+- DEV source review confirms `GET /api/v1/auth/csrf` returns the token in `ApiResponse.data`; security uses `HttpSessionCsrfTokenRepository` and the `X-CSRF-TOKEN` request header. Postman must retain the session cookie automatically in its cookie jar.
+- Obtain a CSRF token before login, send it on `POST /api/v1/auth/login`, then fetch a fresh token after login. Use a verified synthetic CUSTOMER account; login JSON fields are `email` and `password`.
+- Hold creation JSON uses numeric seat IDs: `{"seatIds":[101,102]}`. Successful response data contains `holdId`, `expiresAt`, `total`, and `seats`.
+- DEV source confirms `CUSTOMER` role is required for `/api/v1/holds/**` and `/api/v1/showtimes/*/holds`; anonymous requests should be 401 and authenticated wrong-role requests 403.
 
 ## Safety gate
 1. Confirm the hostname and database are QA-only.
@@ -18,6 +21,12 @@ Test design and repository artifacts are committed. Independent QA execution has
 3. Use synthetic data only.
 4. Do not force-update database timestamps or bypass application transactions in shared environments.
 5. Capture UTC timestamps and redact session cookies, CSRF tokens and passwords from evidence.
+
+## Postman collection setup
+1. Import `M04_Postman_Collection.json`.
+2. Set `baseUrl`, `screeningId`, `seatId`, `customerEmail`, and `customerPassword` to QA-only values in a local environment; do not commit credentials.
+3. Run requests 0 through 5 in order. The collection captures CSRF token and hold ID in collection variables; the Postman cookie jar retains the session cookie.
+4. Verify actual DTO and cookie behavior in QA before bulk-running the remaining negative and concurrency cases.
 
 ## Execution order
 1. Smoke: health/readiness, authentication, inventory GET.
