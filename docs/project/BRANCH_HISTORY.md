@@ -10,8 +10,7 @@ Active and retained QA branches as of the B07 merge:
 | `qa/api-testing` | `549e7b2` | #3, #5, #6 (merged) | Retained — M04 API suite, pinned isolated PostgreSQL QA workflow, 26-test QA pass, mapped execution register and status report |
 | `qa/black-box-testing` | `4481a61` | #1 (merged) | Retained — M04 black-box cases added; independent execution remains pending |
 | `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |
-| `qa/defect-007-inactive-branch-holds` | `a995490` | #8 (open; user review/merge pending) | QA-007 closed; latest branch CI pending; final isolated retest passed 30/30; defect evidence and cross-repository workflow documented |
-| `qa/defect-007-inactive-branch-holds` | `ea9497e` | #8 (open; user to create/review) | QA-007 closed; final isolated retest evidence and defect lifecycle record ready for integration |
+| `qa/defect-007-inactive-branch-holds` | `43ee060` | #8 (open; user review/merge pending) | QA-007 closed; latest branch CI pending; final isolated retest passed 30/30; defect evidence and cross-repository workflow documented |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
@@ -42,7 +41,6 @@ Existing QA feature branches and their GitHub PR state are retained in the Branc
 
 The cross-repository QA/DEV defect workflow is documented in [QA ↔ DEV Defect Lifecycle](QA_DEV_DEFECT_LIFECYCLE.md). It defines repository ownership, branch/commit naming, issue cross-linking, CI evidence and QA closure rules.
 
-
 ## M04 — Seat Selection and Temporary Holds QA Design
 
 | Field | Record |
@@ -63,7 +61,6 @@ QA-owned isolated regression: [run 50174090433](https://github.com/dev-javedali/
 
 M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/1), [API #3](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/3), [White-box #4](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/4), [API evidence #5](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/5), and [validation evidence #6](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/6). [QA-007 documentation and retest PR #8](https://github.com/dev-javedali/BookTix-Quality-Assurance/pull/8) is open pending final QA verification.
 
-
 ### M04 Defect QA-007 — Inactive parent entity eligibility
 
 | Field | Record |
@@ -77,3 +74,4 @@ M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Qualit
 | QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |
 | QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |
 | Status | QA-007 closed after independent retest; broader M04 external QA sign-off remains outstanding |
+
