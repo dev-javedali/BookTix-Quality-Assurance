@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: dev-javedali/BookTix-Application
-          ref: 4ff7c6cf936aa1696f564827a2f798f53db8462c
+          ref: 87e6240a20065e5f76d2ef1fa58d060e4f5d4f44
           path: application
 
       - name: Set up Java 21
