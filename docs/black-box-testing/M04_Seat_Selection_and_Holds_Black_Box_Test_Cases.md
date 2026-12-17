@@ -31,7 +31,8 @@
 | M04-BB-017 | Role partition | Admin role attempts customer hold | 403 | High | NOT RUN |
 | M04-BB-018 | Ownership | Customer A releases Customer B hold | Denied/not found; B hold unchanged | Critical | NOT RUN |
 | M04-BB-019 | Concurrency | Customer A and B request same seat simultaneously | Only one hold succeeds | Critical | NOT RUN |
-| M04-BB-020 | Time boundary | Check hold expiry timestamp | Approximately eight minutes | Medium | NOT RUN |\n| M04-BB-021 | Eligibility | Deactivate cinema branch after scheduling a future show; POST a hold directly | Rejected as unavailable; no hold or inventory mutation | High | NOT RUN |
+| M04-BB-020 | Time boundary | Check hold expiry timestamp | Approximately eight minutes | Medium | NOT RUN |
+| M04-BB-021 | Eligibility | Deactivate cinema branch after scheduling a future show; POST a hold directly | Rejected as unavailable; no hold or inventory mutation | High | NOT RUN |
 
 ## Execution evidence
 For each case capture environment, synthetic account/role, request, response, UTC timestamp, before/after seat and hold state, PASS/FAIL/BLOCKED result, evidence link and defect ID.
