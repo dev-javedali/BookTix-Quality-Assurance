@@ -1,0 +1,98 @@
+name: BookTix M05 Seat Holds QA
+
+on:
+  push:
+    branches:
+      - qa/seat-holds
+    paths:
+      - ".github/workflows/m05-seat-holds-qa.yml"
+      - "docs/api-testing/**"
+      - "docs/black-box-testing/**"
+      - "docs/white-box-testing/**"
+      - "docs/traceability/**"
+      - "docs/reports/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: booktix-m05-seat-holds-qa
+  cancel-in-progress: true
+
+jobs:
+  m05-seat-holds:
+    name: M05 Seat Holds — Isolated PostgreSQL Regression
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: booktix_qa_admin
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: m05_isolated_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U booktix_qa -d booktix_qa_admin"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout QA repository
+        uses: actions/checkout@v5
+
+      - name: Checkout exact M05 DEV candidate branch
+        uses: actions/checkout@v5
+        with:
+          repository: dev-javedali/BookTix-Application
+          ref: feature/seat-holds
+          path: application
+
+      - name: Record tested DEV revision
+        working-directory: application
+        run: |
+          set -euo pipefail
+          echo "DEV tested SHA: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "DEV branch: feature/seat-holds" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: application/backend/pom.xml
+
+      - name: Create dedicated disposable QA database
+        env:
+          PGPASSWORD: m05_isolated_ci_password
+        run: |
+          set -euo pipefail
+          psql --no-password -h localhost -p 5432 -U booktix_qa -d booktix_qa_admin \
+            -v ON_ERROR_STOP=1 -c "CREATE DATABASE booktix_m05_qa;"
+          actual="$(psql --no-password -h localhost -p 5432 -U booktix_qa -d booktix_m05_qa \
+            -Atqc 'SELECT current_database();')"
+          test "$actual" = "booktix_m05_qa"
+          echo "Verified isolated database: $actual" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run M05 cinema and seat-hold integration suite
+        working-directory: application/backend
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_DB: booktix_m05_qa
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: m05_isolated_ci_password
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/booktix_m05_qa
+        run: bash ./mvnw -B -Dtest=CinemaIntegrationTests clean verify
+
+      - name: Upload M05 test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m05-seat-holds-surefire-reports
+          path: application/backend/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 30
