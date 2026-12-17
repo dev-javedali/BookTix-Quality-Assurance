@@ -1,6 +1,6 @@
 # M04 — Seat Selection and Temporary Holds API Test Cases
 
-**DEV baseline:** main commit `38cf5881b082b77356f256ff140a5cbd84131a62`  
+**DEV baseline:** main commit `4ff7c6cf936aa1696f564827a2f798f53db8462c`  
 **M04 expiry correction:** PR [#8](https://github.com/dev-javedali/BookTix-Application/pull/8), merge `c688ac62bf42e7af50c1fbbc76ad80f52a1d3a79`.  
 **DEV CI:** [run 50170921672](https://github.com/dev-javedali/BookTix-Application/actions/runs/50170921672) — success.  
 **QA execution:** NOT RUN; this document is a test design, not execution evidence.
@@ -39,7 +39,7 @@ Use a disposable QA database only, synthetic Customer A/B accounts, and a future
 | M04-API-017 | Price snapshot and total | Line prices and total match screening price × seats | High | NOT RUN |
 | M04-API-018 | Refresh inventory after state changes | API reflects persisted state | High | NOT RUN |
 | M04-API-019 | DELETE expired hold before any inventory GET | Hold remains EXPIRED; lines RELEASED; seat AVAILABLE | Critical | NOT RUN |
-| M04-API-020 | Compare expiry with DB clock | Approximately eight-minute lifetime | Medium | NOT RUN |
+| M04-API-020 | Compare expiry with DB clock | Approximately eight-minute lifetime | Medium | NOT RUN |\n| M04-API-021 | Create hold while cinema branch is inactive | 404/unavailable; no hold rows or inventory mutation | High | NOT RUN |
 
 ## Execution evidence template
 | Field | Value |
