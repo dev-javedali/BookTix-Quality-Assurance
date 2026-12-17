@@ -22,10 +22,10 @@ A QA-owned GitHub Actions workflow has now been added. Initial run [50173327315]
 
 ### Remaining acceptance blockers
 1. Provision a separate disposable QA deployment/database and synthetic CUSTOMER A/B plus admin test accounts.
-3. Execute all Critical and High API/black-box/white-box cases and attach evidence.
-4. Verify concurrency and expiry boundaries.
-5. Log, fix and retest any defects.
-6. QA lead signs the final report.
+2. Execute all Critical and High API/black-box/white-box cases and attach evidence.
+3. Verify concurrency and expiry boundaries.
+4. Fix and independently retest all open defects.
+5. QA lead signs the final report.
 
 **Decision: M04 remains open. Do not start M05 until independent QA evidence and sign-off are complete.**
 
@@ -43,3 +43,4 @@ A QA-owned GitHub Actions workflow has now been added. Initial run [50173327315]
 - Extended assertions for the eight-minute expiry window and persisted hold-line price snapshot.
 - DEV CI [50175407620](https://github.com/dev-javedali/BookTix-Application/actions/runs/50175407620) passed: 63 backend tests total; 26 CinemaIntegrationTests; 0 failures, 0 errors, 0 skipped; frontend lint/build passed. Post-merge main CI [50175762380](https://github.com/dev-javedali/BookTix-Application/actions/runs/50175762380) also passed: 63 backend tests, including 26 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; frontend lint/build passed.
 - QA-owned isolated rerun [50175797943](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50175797943) **passed** against pinned DEV merge `4ff7c6cf936aa1696f564827a2f798f53db8462c` and disposable PostgreSQL 17: 26 CinemaIntegrationTests, 0 failures, 0 errors, 0 skipped; Maven BUILD SUCCESS. Surefire artifact: [17173605038](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50175797943/artifacts/17173605038).
+\n\n### Defect QA-007 — inactive cinema branch accepts direct hold request\n- QA issue: [#7](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/7) — OPEN.\n- DEV tracking issue: [#12](https://github.com/dev-javedali/BookTix-Application/issues/12).\n- Priority: High.\n- Finding: public inventory filters inactive screen/branch/city/movie records, but the original hold-creation eligibility query checked only the screening status and start time.\n- Added test design: M04-API-021, M04-BB-021 and M04-WB-015.\n- DEV regression test and fix are in progress on `fix/M04-inactive-parent-hold-eligibility`.\n- QA reproduction and post-fix independent QA rerun are pending. Keep QA issue open until a passing QA-owned rerun is reviewed.\n
