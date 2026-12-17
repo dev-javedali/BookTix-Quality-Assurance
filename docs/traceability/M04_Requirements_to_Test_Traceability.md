@@ -4,7 +4,7 @@ This matrix maps M04 feature behaviors to the test cases authored in this QA rep
 
 | M04 behavior / requirement theme | API tests | Black-box tests | White-box tests | Evidence required |
 |---|---|---|---|---|
-| Public seat inventory for a screening | API-001–003, API-018 | BB-001–004, BB-018 | WB-002, WB-012 | Response plus persisted inventory state |
+| Public seat inventory and active parent-entity eligibility | API-001–003, API-018, API-021 | BB-001–004, BB-018, BB-021 | WB-002, WB-015 | Inventory and hold endpoint eligibility must agree; response plus persisted state |
 | Customer-only hold creation and authorization | API-004–008 | BB-003, BB-016–017 | WB-001–005 | Request/response and role outcome |
 | Seat ID validation and max 12 seats | API-008–010 | BB-005–011 | WB-001 | Validation response and no partial DB mutation |
 | Seat availability and atomic reservation | API-010, API-015 | BB-004, BB-019 | WB-003–005, WB-013–014 | Competing requests and DB before/after |
