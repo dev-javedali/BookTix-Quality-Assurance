@@ -4,14 +4,14 @@
 **DEV branch:** `feature/seat-holds`  
 **QA branch:** `qa/seat-holds`  
 **Requirements:** SRS v1.3 FR-03.01–FR-03.03  
-**Execution status:** NOT RUN until a candidate DEV commit is handed to QA.
+**Execution status:** Initial QA candidate run failed expiry-commit assertions; corrected candidate retest pending. See M05 QA status report.
 
 | ID | Requirement | Scenario | Expected result | Priority | Status |
 |---|---|---|---|---|---|
 | M05-API-001 | FR-03.01 | Hold 1 available seat | Entire request succeeds; seat HELD | Critical | NOT RUN |
 | M05-API-002 | FR-03.01 | Hold several available seats | All requested seats held in one transaction | Critical | NOT RUN |
 | M05-API-003 | FR-03.01 | One requested seat unavailable | Entire request rejected; no partial hold or inventory change | Critical | NOT RUN |
-| M05-API-004 | FR-03.01 | Seat belongs to another screen or screening | Reject; no mutation | High | NOT RUN |
+| M05-API-004 | FR-03.01 | Blocked/inactive seat remains visibly BLOCKED but cannot be held; foreign/missing seat is rejected | No hold or inventory mutation | High | RETEST PENDING |
 | M05-API-005 | FR-03.02 | Replace held seats with another available set | Same hold ID; old seats released; new seats held | Critical | NOT RUN |
 | M05-API-006 | FR-03.02 | Replace with one conflicting seat | Reject entire replacement; original seats remain held | Critical | NOT RUN |
 | M05-API-007 | FR-03.02 | Replace after 599 seconds | Accept only if still before effective deadline; original expiry unchanged | Critical | NOT RUN |
