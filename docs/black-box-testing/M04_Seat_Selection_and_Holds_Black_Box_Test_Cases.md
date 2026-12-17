@@ -1,6 +1,7 @@
 # M04 Black-Box Test Design — Seat Selection and Temporary Holds
 
-**DEV baseline:** BookTix-Application main `4ff7c6cf936aa1696f564827a2f798f53db8462c`.  
+**Pre-fix DEV baseline:** BookTix-Application main `4ff7c6cf936aa1696f564827a2f798f53db8462c`.  
+**Post-fix DEV target:** PR [#14](https://github.com/dev-javedali/BookTix-Application/pull/14), merge `3be08c52bb3ba5a8c83967a50e676a34df4c8045`.  
 **Execution status:** NOT RUN — independent QA deployment is not available. This is a design artifact, not evidence of passing tests.
 
 ## Techniques
