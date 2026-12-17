@@ -28,3 +28,10 @@ A QA-owned GitHub Actions workflow has now been added. Initial run [50173327315]
 6. QA lead signs the final report.
 
 **Decision: M04 remains open. Do not start M05 until independent QA evidence and sign-off are complete.**
+
+
+### Additional concurrency regression
+- DEV PR [#10](https://github.com/dev-javedali/BookTix-Application/pull/10) merged as `87ff1f27bb8c6a2e99f573e39b419f986f7e8248`.
+- Added a two-thread/two-transaction test using separate synthetic customers and the same screening/seat. The assertion requires exactly one successful hold, one ACTIVE hold row and a HELD inventory state.
+- DEV CI [50174505301](https://github.com/dev-javedali/BookTix-Application/actions/runs/50174505301) passed: 59 backend tests total; 22 CinemaIntegrationTests; 0 failures, 0 errors, 0 skipped; frontend build/lint passed.
+- QA workflow [50174771916](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50174771916) is rerunning the pinned merged source against disposable PostgreSQL 17. This is service-layer concurrent transaction coverage; simultaneous HTTP requests from separate deployed customer sessions remain to be tested.
