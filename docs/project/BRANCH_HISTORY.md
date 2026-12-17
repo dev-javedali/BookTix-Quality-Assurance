@@ -38,7 +38,7 @@ Existing QA feature branches and their GitHub PR state are retained in the Branc
 
 ## Branch Management Policy
 
-No existing Branch Management Policy text or document was present in the repository when this history document was created. This history record does not establish or change branch-management policy.
+The cross-repository QA/DEV defect workflow is documented in [QA ↔ DEV Defect Lifecycle](QA_DEV_DEFECT_LIFECYCLE.md). It defines repository ownership, branch/commit naming, issue cross-linking, CI evidence and QA closure rules.
 
 
 ## M04 — Seat Selection and Temporary Holds QA Design
