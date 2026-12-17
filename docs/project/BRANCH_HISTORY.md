@@ -9,7 +9,7 @@ Active and retained QA branches as of the B07 merge:
 | `main` | `085c210` | — | Current integration branch; QA-007 defect report and M04 evidence follow-up merged |
 | `qa/api-testing` | `549e7b2` | #3, #5, #6 (merged) | Retained — M04 API suite, pinned isolated PostgreSQL QA workflow, 26-test QA pass, mapped execution register and status report |
 | `qa/black-box-testing` | `4481a61` | #1 (merged) | Retained — M04 black-box cases added; independent execution remains pending |
-| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |
+| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |\n| `qa/seat-holds` | `7831dfd` | Not created — owner creates PR | M05 API, black-box, white-box, traceability and execution register prepared; execution pending DEV candidate |
 | `qa/defect-007-inactive-branch-holds` | `43ee060` | #8 (open; user review/merge pending) | QA-007 closed; latest branch CI pending; final isolated retest passed 30/30; defect evidence and cross-repository workflow documented |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
@@ -75,3 +75,14 @@ M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Qualit
 | QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |
 | Status | QA-007 closed after independent retest; broader M04 external QA sign-off remains outstanding |
 
+
+
+## M05 — Seat Holds QA Work
+
+- QA branch: `qa/seat-holds`
+- DEV branch: `feature/seat-holds`
+- QA issue: [#9](https://github.com/dev-javedali/BookTix-Quality-Assurance/issues/9)
+- DEV issue: [#15](https://github.com/dev-javedali/BookTix-Application/issues/15)
+- Requirements: SRS v1.3 FR-03.01–FR-03.03.
+- Test design: 15 API cases, 12 black-box cases and 12 white-box cases; all execution statuses remain NOT RUN.
+- PR: not created; project owner creates the QA PR after independent verification.
