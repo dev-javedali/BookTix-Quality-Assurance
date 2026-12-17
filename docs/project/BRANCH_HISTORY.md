@@ -7,9 +7,9 @@ Active and retained QA branches as of the B07 merge:
 | Branch | Latest commit | Pull request | Status |
 |---|---|---|---|
 | `main` | `472ca15` | — | Current integration branch |
-| `qa/api-testing` | `15adaa1` | None identified | Retained |
-| `qa/black-box-testing` | `cb11967` | #1 | Open |
-| `qa/white-box-testing` | `2702d64` | None identified | Retained |
+| `qa/api-testing` | `cb687d5` | None identified | Retained — M04 API suite, Postman collection, runbook, traceability and QA report added |
+| `qa/black-box-testing` | `4481a61` | #1 | Open — M04 black-box cases added |
+| `qa/white-box-testing` | `b336cde` | None identified | Retained — M04 white-box control-flow cases added |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
@@ -39,3 +39,19 @@ Existing QA feature branches and their GitHub PR state are retained in the Branc
 ## Branch Management Policy
 
 No existing Branch Management Policy text or document was present in the repository when this history document was created. This history record does not establish or change branch-management policy.
+
+
+## M04 — Seat Selection and Temporary Holds QA Design
+
+| Field | Record |
+|---|---|
+| DEV implementation | Merged to `BookTix-Application/main`; original M04 and expiry correction retained in DEV history |
+| DEV correction PR | [BookTix-Application PR #8](https://github.com/dev-javedali/BookTix-Application/pull/8) |
+| DEV verification | Correction CI and post-merge main CI passed; see M04 QA status report |
+| API branch | `qa/api-testing` — API test cases, Postman collection, isolated QA runbook, feature-level traceability, defect log template and QA status report |
+| Black-box branch | `qa/black-box-testing` — 20 M04 black-box scenarios |
+| White-box branch | `qa/white-box-testing` — 14 M04 control-flow/condition scenarios |
+| Independent QA execution | Not run; isolated QA URL/runtime/database and synthetic test accounts are still required |
+| Acceptance | Not signed off; do not start M05 until independent QA evidence and approval are recorded |
+
+The M04 traceability document is feature-level only. Exact SRS requirement IDs must be checked against the approved SRS before claiming full RTM coverage.
