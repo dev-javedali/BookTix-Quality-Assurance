@@ -9,7 +9,9 @@ Active and retained QA branches as of the B07 merge:
 | `main` | `085c210` | — | Current integration branch; QA-007 defect report and M04 evidence follow-up merged |
 | `qa/api-testing` | `549e7b2` | #3, #5, #6 (merged) | Retained — M04 API suite, pinned isolated PostgreSQL QA workflow, 26-test QA pass, mapped execution register and status report |
 | `qa/black-box-testing` | `4481a61` | #1 (merged) | Retained — M04 black-box cases added; independent execution remains pending |
-| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |\n| `qa/defect-007-inactive-branch-holds` | `e540142` | #8 (open; ready for user review) | QA-007 closed; 30-test independent isolated regression passed; defect evidence and cross-repository workflow documented |\n| `qa/defect-007-inactive-branch-holds` | `ea9497e` | #8 (open; user to create/review) | QA-007 closed; final isolated retest evidence and defect lifecycle record ready for integration |
+| `qa/white-box-testing` | `b336cde` | #4 (merged) | Retained — M04 white-box control-flow design; measured branch coverage remains pending |
+| `qa/defect-007-inactive-branch-holds` | `a995490` | #8 (open; user review/merge pending) | QA-007 closed; latest branch CI pending; final isolated retest passed 30/30; defect evidence and cross-repository workflow documented |
+| `qa/defect-007-inactive-branch-holds` | `ea9497e` | #8 (open; user to create/review) | QA-007 closed; final isolated retest evidence and defect lifecycle record ready for integration |
 
 Merged branches are recorded under Completed Branch Records rather than as active work.
 
@@ -72,4 +74,6 @@ M04 QA PRs merged: [Black-box #1](https://github.com/dev-javedali/BookTix-Qualit
 | DEV branch | `fix/M04-inactive-parent-hold-eligibility` plus `test/M04-inactive-parent-eligibility-matrix` |
 | DEV fix | [PR #13](https://github.com/dev-javedali/BookTix-Application/pull/13), merge `87e6240a20065e5f76d2ef1fa58d060e4f5d4f44` |
 | Expanded matrix | [PR #14](https://github.com/dev-javedali/BookTix-Application/pull/14), merge `3be08c52bb3ba5a8c83967a50e676a34df4c8045` |
-| QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |\n| QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |\n| Status | QA-007 closed after independent retest; broader M04 external QA sign-off remains outstanding |
+| QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |
+| QA retest | [Run 50178502418](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418): 30 CinemaIntegrationTests passed, 0 failures/errors/skips; artifact [17174520673](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/50178502418/artifacts/17174520673) |
+| Status | QA-007 closed after independent retest; broader M04 external QA sign-off remains outstanding |
