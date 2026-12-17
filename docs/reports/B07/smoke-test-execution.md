@@ -1,0 +1,29 @@
+# B07 Smoke Test Execution
+
+All tests below target DEV SHA `87fc866f6847d616be6fee404d96cef6b2275850`. Execution date: 2026-12-17 (UTC+05:00). The QA branch is `qa/smoke-setup`, based on QA `main` at `1254dec92ab44aa9d5a64499b81cdf6bc7799ce0`.
+
+| Test ID | Description | Preconditions | Execution | Expected result | Actual result | Status | Tested DEV SHA | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| B07-SM-01 | Backend build and tests | Exact-SHA checkout; isolated PostgreSQL test DB | `.\mvnw.cmd -B clean verify` | Compile, validate Flyway, and pass all tests | BUILD SUCCESS; 17 tests, 0 failures/errors/skips | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [backend-test-results.md](./backend-test-results.md) |
+| B07-SM-02 | Backend startup | Fresh isolated `booktix_b07_qa`; env configuration | Start packaged JAR on port 18080 | Application initializes and starts | Spring Boot/Tomcat started; JPA initialized; Flyway V1 applied | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [application-health-results.md](./application-health-results.md) |
+| B07-SM-03 | PostgreSQL startup | Dedicated local port available | Start separate `postgres:17-alpine` container on 55432; wait for readiness | PostgreSQL available | PostgreSQL 17.12 ready; existing port-5432 service untouched | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [database-smoke-results.md](./database-smoke-results.md) |
+| B07-SM-04 | Database connection | Correct isolated DB selected | `SELECT 1`, confirm current DB and observe application connection | Connection succeeds only to isolated DB | Connectivity succeeded to `booktix_b06_test` and `booktix_b07_qa`; no `booktix_db` use | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [database-smoke-results.md](./database-smoke-results.md) |
+| B07-SM-05 | Flyway migration | Fresh isolated databases | Run integration tests, then start app on fresh `booktix_b07_qa` | V1 validates and applies; history records success | V1 applied in both databases; one successful V1 history row each; repeat run validated existing V1 | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [database-smoke-results.md](./database-smoke-results.md) |
+| B07-SM-06 | Schema verification | V1 migrated | Query catalog counts in both isolated databases | Required schema and constraints exist | Each DB: 39 application tables, 66 FKs, 162 constraints | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [database-smoke-results.md](./database-smoke-results.md) |
+| B07-SM-07 | Health endpoint | Backend started | Request `/` and `/actuator/health`; inspect dependencies and routes | Healthy response if a dedicated endpoint is in scope | Both unauthenticated requests returned 401; no endpoint exists; dedicated health endpoint is not required by the approved STP | Not applicable | `87fc866f6847d616be6fee404d96cef6b2275850` | [application-health-results.md](./application-health-results.md); [defects.md](./defects.md) |
+| B07-SM-08 | Frontend build | Lockfile and Node/npm available | `npm ci`, `npm run lint`, `npm run build` | Install, lint, type-check, and production build succeed | All commands exit 0; `tsc -b` and Vite production build completed | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [frontend-test-results.md](./frontend-test-results.md) |
+| B07-SM-09 | Frontend availability | Production bundle built | Serve preview on port 4173; request `/` | Application entry page loads | HTTP 200, 458 response bytes, HTML doctype present | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [frontend-test-results.md](./frontend-test-results.md) |
+| B07-SM-10 | API connectivity | API endpoint and frontend API client implemented | Inspect backend routes and frontend API configuration | Implemented API can be reached from frontend | No backend controller/API route or frontend API client exists; API connectivity is outside the approved B07 scope | Not applicable | `87fc866f6847d616be6fee404d96cef6b2275850` | [application-health-results.md](./application-health-results.md) |
+| B07-SM-11 | Seed/test-data isolation | Separate databases; backend suite available | Run backend tests twice; count application rows in both DBs | No cross-database contamination or uncontrolled residue | Both DBs remained separate; all 39 application tables had 0 rows after tests and restart; no app seed exists | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [seed-isolation-results.md](./seed-isolation-results.md) |
+| B07-SM-12 | Database reset | Dedicated disposable database; verify target identity; application stopped | Initial attempt was blocked. Follow-up verified identity, dropped/recreated only `booktix_b07_reset_qa`, checked PostgreSQL connectivity and Flyway, initialized a synthetic QA seed, then restarted the application | Dedicated QA database safely resets and reinitializes | Follow-up PASS: `SELECT 1`; Flyway V1 success row=1; 39 application tables; prior QA seed cleared and recreated; 10 application DB sessions observed after restart | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [database-reset-results.md](./database-reset-results.md); [defects.md](./defects.md) |
+| B07-SM-13 | Restart verification | App DB at V1; backend available | Stop and relaunch backend against same isolated app DB; check reconnection | Backend reconnects without schema/data damage | Restart completed; app DB remained at V1, app connections observed, 0 application rows | Pass | `87fc866f6847d616be6fee404d96cef6b2275850` | [application-health-results.md](./application-health-results.md); [database-smoke-results.md](./database-smoke-results.md) |
+
+## Summary
+
+- Pass: 11
+- Blocked: 0
+- Not applicable: 2
+- Fail: 0
+- Not run: 0
+
+The initial reset attempt was blocked; the follow-up attempt passed. Overall outcome: **PASS for B07 smoke acceptance**.
