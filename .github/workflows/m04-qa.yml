@@ -3,7 +3,7 @@ name: BookTix M04 QA Verification
 on:
   push:
     branches:
-      - 'qa/**'
+      - qa/defect-007-inactive-branch-holds
     paths:
       - ".github/workflows/m04-qa.yml"
       - "docs/**"
