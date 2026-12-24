@@ -1,0 +1,336 @@
+{
+  "functional": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "cases": [
+      {
+        "id": "SEC-01",
+        "title": "Public service and catalogue remain accessible",
+        "status": "PASS",
+        "detail": "",
+        "ms": 119
+      },
+      {
+        "id": "SEC-02",
+        "title": "Anonymous account profile access denied",
+        "status": "PASS",
+        "detail": "",
+        "ms": 12
+      },
+      {
+        "id": "SEC-03",
+        "title": "Anonymous administrative access denied",
+        "status": "PASS",
+        "detail": "",
+        "ms": 3
+      },
+      {
+        "id": "SEC-04",
+        "title": "Missing CSRF token rejects registration",
+        "status": "PASS",
+        "detail": "",
+        "ms": 11
+      },
+      {
+        "id": "SEC-05",
+        "title": "Invalid CSRF token rejects registration",
+        "status": "PASS",
+        "detail": "",
+        "ms": 16
+      },
+      {
+        "id": "SEC-06",
+        "title": "Valid CSRF permits synthetic account registration",
+        "status": "PASS",
+        "detail": "",
+        "ms": 138
+      },
+      {
+        "id": "SEC-07",
+        "title": "Weak password registration rejected",
+        "status": "PASS",
+        "detail": "",
+        "ms": 23
+      },
+      {
+        "id": "SEC-08",
+        "title": "Incorrect credentials and unknown account return same safe error",
+        "status": "PASS",
+        "detail": "",
+        "ms": 303
+      },
+      {
+        "id": "SEC-09",
+        "title": "Customer login establishes authenticated session",
+        "status": "PASS",
+        "detail": "",
+        "ms": 90
+      },
+      {
+        "id": "SEC-10",
+        "title": "Customer cannot access admin cinema",
+        "status": "PASS",
+        "detail": "",
+        "ms": 2
+      },
+      {
+        "id": "SEC-11",
+        "title": "Customer cannot access global movie administration",
+        "status": "PASS",
+        "detail": "",
+        "ms": 2
+      },
+      {
+        "id": "SEC-12",
+        "title": "Customer cannot mutate profile without CSRF",
+        "status": "PASS",
+        "detail": "",
+        "ms": 3
+      },
+      {
+        "id": "SEC-13",
+        "title": "Backend issues anti-sniff and framing response headers",
+        "status": "PASS",
+        "detail": "",
+        "ms": 4
+      },
+      {
+        "id": "SEC-14",
+        "title": "Session cookie has HttpOnly and SameSite policy",
+        "status": "PASS",
+        "detail": "",
+        "ms": 2
+      },
+      {
+        "id": "SEC-15",
+        "title": "Staff password alone does not grant admin access",
+        "status": "PASS",
+        "detail": "",
+        "ms": 102
+      },
+      {
+        "id": "SEC-16",
+        "title": "Logout revokes customer account access",
+        "status": "PASS",
+        "detail": "",
+        "ms": 12
+      }
+    ]
+  },
+  "zap": {
+    "scopes": 2,
+    "versions": [
+      "2.17.1",
+      "2.17.1"
+    ],
+    "observedAlertGroups": 22,
+    "uniqueAlertTypes": 12,
+    "riskCounts": {
+      "informational": 5,
+      "low": 5,
+      "medium": 2,
+      "high": 0
+    },
+    "alerts": [
+      {
+        "scope": "frontend",
+        "pluginId": "10038",
+        "alert": "Content Security Policy (CSP) Header Not Set",
+        "risk": 2,
+        "confidence": "3",
+        "instances": 3,
+        "riskdesc": "Medium (High)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10020",
+        "alert": "Missing Anti-clickjacking Header",
+        "risk": 2,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Medium (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10063",
+        "alert": "Permissions Policy Header Not Set",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10021",
+        "alert": "X-Content-Type-Options Header Missing",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10027",
+        "alert": "Information Disclosure - Suspicious Comments",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 1,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10109",
+        "alert": "Modern Web Application",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "frontend",
+        "pluginId": "10049",
+        "alert": "Storable but Non-Cacheable Content",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10038",
+        "alert": "Content Security Policy (CSP) Header Not Set",
+        "risk": 2,
+        "confidence": "3",
+        "instances": 3,
+        "riskdesc": "Medium (High)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10020",
+        "alert": "Missing Anti-clickjacking Header",
+        "risk": 2,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Medium (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "90004",
+        "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 4,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10063",
+        "alert": "Permissions Policy Header Not Set",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10021",
+        "alert": "X-Content-Type-Options Header Missing",
+        "risk": 1,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Low (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10027",
+        "alert": "Information Disclosure - Suspicious Comments",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 1,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10109",
+        "alert": "Modern Web Application",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10049",
+        "alert": "Non-Storable Content",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 3,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10112",
+        "alert": "Session Management Response Identified",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 2,
+        "riskdesc": "Informational (Medium)"
+      },
+      {
+        "scope": "api",
+        "pluginId": "10049",
+        "alert": "Storable but Non-Cacheable Content",
+        "risk": 0,
+        "confidence": "2",
+        "instances": 5,
+        "riskdesc": "Informational (Medium)"
+      }
+    ]
+  }
+}
