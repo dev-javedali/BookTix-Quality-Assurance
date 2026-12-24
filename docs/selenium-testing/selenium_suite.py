@@ -73,7 +73,12 @@ def located(d, selector, root=None, by=By.CSS_SELECTOR, enabled=False):
     return wait(d, check, selector)
 
 def go(d, path):
-    d.get(BASE + path)
+    url = BASE + path
+    # Hash-only navigations can retain expanded details and selected seats.
+    same_document = d.current_url.split("#", 1)[0] == url.split("#", 1)[0]
+    d.get(url)
+    if same_document:
+        d.refresh()
     located(d, "main")
 
 def click(d, selector, root=None, by=By.CSS_SELECTOR):
@@ -151,7 +156,9 @@ def north(d):
 def open_map(d):
     schedule(d)
     r = north(d)
-    summary(d, "Select seats", r)
+    detail = located(d, ".seat-preview", r)
+    if not detail.get_property("open"):
+        summary(d, "Select seats", r)
     return r
 
 def seat(d, seat_label, state=None, root=None):
@@ -293,9 +300,13 @@ def run():
         schedule(g); contains(g,TITLE,root=north(g)); contains(g,"Standard PKR 800.00",root=north(g))
     r("UI-SHOW-01","Showtimes","Future screening and standard price",g,show)
     def show_filters():
-        schedule(g); choose(g,".cin-row select:nth-of-type(1)","QA North")
+        schedule(g); north(g)
+        city=located(g,"//select[option[normalize-space(.)='All cities']]",by=By.XPATH)
+        wait(g,lambda _: any(o.text=="QA North" for o in Select(city).options),"QA North city option")
+        Select(city).select_by_visible_text("QA North")
         # The second select is located by its first-option label, independent of layout.
         branch=located(g,"//select[option[normalize-space(.)='All branches']]",by=By.XPATH)
+        wait(g,lambda _: any(o.get_attribute("value")=="900001" for o in Select(branch).options),"QA North branch option")
         Select(branch).select_by_value("900001"); fill(g,"input[placeholder='Search by title']",TITLE)
         contains(g,"QA Cinema North",root=north(g))
         expect(all("QA Cinema North" in x.text for x in g.find_elements(By.CSS_SELECTOR,".show-card")),"Foreign branch shown")
@@ -353,7 +364,9 @@ def run():
         go(u,"/account"); contains(u,"Selenium Updated Customer","h1")
     r("UI-ACC-01","Account","Profile edit persists after reload",u,profile,["UI-AUTH-05"])
     def sessions():
-        go(u,"/account"); contains(u,"Active sessions"); contains(u,"This device")
+        go(u,"/account"); contains(u,"Active sessions")
+        panel=located(u,"//article[.//h2[normalize-space(.)='Active sessions']]",by=By.XPATH)
+        btn(u,"Refresh",panel); contains(u,"This device",root=panel)
     r("UI-ACC-02","Account","Active session lists current device",u,sessions,["UI-AUTH-05"])
     def history_empty():
         go(u,"/bookings"); contains(u,"Booking history"); contains(u,"Your bookings will appear here after checkout")
@@ -385,16 +398,21 @@ def run():
         root=north(u); btn(u,"Release hold",root); contains(u,"Hold released.",root=root); seat(u,"A01","AVAILABLE",root)
     r("UI-HOLD-02","Seat hold","Release restores inventory",u,release,["UI-HOLD-01"])
     def change_hold():
-        root=open_map(u); seat(u,"A02","AVAILABLE",root); hold(u,root,"A02")
+        root=open_map(u); seat(u,"A01","AVAILABLE",root); select_seat(u,"A01",root); hold(u,root,"A02")
         before=located(u,".hold-summary p",root).text
-        select_seat(u,"A03",root); btn(u,"Update held seats",root)
+        original_id=located(u,".hold-summary b",root).text
+        click(u,"button[aria-label='Remove A01']",root); select_seat(u,"A03",root); btn(u,"Update held seats",root)
         contains(u,"Seat selection updated.",root=root)
         expect(located(u,".hold-summary p",root).text==before,"Hold expiry changed")
-    r("UI-HOLD-03","Seat hold","Replace hold without extending expiry",u,change_hold,["UI-AUTH-08"])
+        expect(located(u,".hold-summary b",root).text==original_id,"Hold ID changed")
+        seat(u,"A01","AVAILABLE",root)
+        contains(u,"PKR 2800.00",root=located(u,".hold-summary",root))
+    r("UI-HOLD-03","Seat hold","Replace omitted seat; preserve hold ID and expiry",u,change_hold,["UI-AUTH-08"])
     def replaced_checkout():
         root=north(u); pay(u,root)
-        contains(u,"confirmed · PKR",root=root)
-    r("UI-PAY-01","Checkout","Checkout succeeds after hold replacement",u,replaced_checkout,["UI-HOLD-03"])
+        contains(u,"confirmed · PKR 2800.00",root=root)
+        seat(u,"A01","AVAILABLE",root); seat(u,"A02","BOOKED",root); seat(u,"A03","BOOKED",root)
+    r("UI-PAY-01","Checkout","Checkout after seat replacement books only current seats",u,replaced_checkout,["UI-HOLD-03"])
     def cleanup():
         root=north(u)
         for e in root.find_elements(By.XPATH,".//button[normalize-space(.)='Release hold']"):

@@ -29,8 +29,8 @@ UI-SEAT-02,Seat map,VIP/premium subtotal and remove seat,UI-AUTH-08,Automated
 UI-SEAT-03,Seat map,Maximum twelve seats,UI-AUTH-08,Automated
 UI-HOLD-01,Seat hold,"Hold seats, countdown and confirmation gate",UI-AUTH-08,Automated
 UI-HOLD-02,Seat hold,Release restores inventory,UI-HOLD-01,Automated
-UI-HOLD-03,Seat hold,Replace hold without extending expiry,UI-AUTH-08,Automated
-UI-PAY-01,Checkout,Checkout succeeds after hold replacement,UI-HOLD-03,Automated
+UI-HOLD-03,Seat hold,Replace omitted seat; preserve hold ID and expiry,UI-AUTH-08,Automated
+UI-PAY-01,Checkout,Checkout after seat replacement books only current seats,UI-HOLD-03,Automated
 UI-PAY-02,Checkout,Simulated decline retains active hold,UI-AUTH-08,Automated
 UI-PAY-03,Checkout,Retry declined payment successfully,UI-PAY-02,Automated
 UI-PAY-04,Checkout,Fresh hold successfully books and locks seat,UI-AUTH-08,Automated
