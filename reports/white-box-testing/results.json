@@ -1,0 +1,1180 @@
+{
+  "tests": 135,
+  "pass": 135,
+  "fail": 0,
+  "skip": 0,
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 12550,
+      "missed": 2907
+    },
+    "BRANCH": {
+      "covered": 575,
+      "missed": 359
+    },
+    "LINE": {
+      "covered": 1990,
+      "missed": 435
+    },
+    "COMPLEXITY": {
+      "covered": 581,
+      "missed": 389
+    },
+    "METHOD": {
+      "covered": 411,
+      "missed": 90
+    },
+    "CLASS": {
+      "covered": 109,
+      "missed": 13
+    }
+  },
+  "packages": [
+    {
+      "name": "com/booktix",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 3,
+          "missed": 5
+        },
+        "LINE": {
+          "covered": 1,
+          "missed": 2
+        },
+        "COMPLEXITY": {
+          "covered": 1,
+          "missed": 1
+        },
+        "METHOD": {
+          "covered": 1,
+          "missed": 1
+        },
+        "CLASS": {
+          "covered": 1,
+          "missed": 0
+        }
+      }
+    },
+    {
+      "name": "com/booktix/security",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 1257,
+          "missed": 83
+        },
+        "BRANCH": {
+          "covered": 75,
+          "missed": 19
+        },
+        "LINE": {
+          "covered": 237,
+          "missed": 21
+        },
+        "COMPLEXITY": {
+          "covered": 80,
+          "missed": 19
+        },
+        "METHOD": {
+          "covered": 52,
+          "missed": 0
+        },
+        "CLASS": {
+          "covered": 8,
+          "missed": 0
+        }
+      }
+    },
+    {
+      "name": "com/booktix/dev",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 837,
+          "missed": 299
+        },
+        "BRANCH": {
+          "covered": 51,
+          "missed": 52
+        },
+        "LINE": {
+          "covered": 131,
+          "missed": 41
+        },
+        "COMPLEXITY": {
+          "covered": 31,
+          "missed": 41
+        },
+        "METHOD": {
+          "covered": 16,
+          "missed": 3
+        },
+        "CLASS": {
+          "covered": 3,
+          "missed": 0
+        }
+      }
+    },
+    {
+      "name": "com/booktix/cinema",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 6950,
+          "missed": 818
+        },
+        "BRANCH": {
+          "covered": 301,
+          "missed": 137
+        },
+        "LINE": {
+          "covered": 926,
+          "missed": 94
+        },
+        "COMPLEXITY": {
+          "covered": 258,
+          "missed": 164
+        },
+        "METHOD": {
+          "covered": 171,
+          "missed": 32
+        },
+        "CLASS": {
+          "covered": 47,
+          "missed": 3
+        }
+      }
+    },
+    {
+      "name": "com/booktix/identity",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 1405,
+          "missed": 291
+        },
+        "BRANCH": {
+          "covered": 59,
+          "missed": 43
+        },
+        "LINE": {
+          "covered": 255,
+          "missed": 56
+        },
+        "COMPLEXITY": {
+          "covered": 85,
+          "missed": 47
+        },
+        "METHOD": {
+          "covered": 69,
+          "missed": 12
+        },
+        "CLASS": {
+          "covered": 24,
+          "missed": 5
+        }
+      }
+    },
+    {
+      "name": "com/booktix/movie",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 1220,
+          "missed": 87
+        },
+        "BRANCH": {
+          "covered": 63,
+          "missed": 22
+        },
+        "LINE": {
+          "covered": 245,
+          "missed": 18
+        },
+        "COMPLEXITY": {
+          "covered": 96,
+          "missed": 28
+        },
+        "METHOD": {
+          "covered": 75,
+          "missed": 6
+        },
+        "CLASS": {
+          "covered": 17,
+          "missed": 0
+        }
+      }
+    },
+    {
+      "name": "com/booktix/admin",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 878,
+          "missed": 1324
+        },
+        "BRANCH": {
+          "covered": 26,
+          "missed": 86
+        },
+        "LINE": {
+          "covered": 195,
+          "missed": 203
+        },
+        "COMPLEXITY": {
+          "covered": 30,
+          "missed": 89
+        },
+        "METHOD": {
+          "covered": 27,
+          "missed": 36
+        },
+        "CLASS": {
+          "covered": 9,
+          "missed": 5
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "classname": "com.booktix.BookTixBackendApplicationTests",
+      "name": "contextLoads",
+      "seconds": 0.005,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "failedTransactionRollsBackItsChanges",
+      "seconds": 0.015,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "commandIdempotencyKeyIsUniquePerActorAndOperation",
+      "seconds": 0.041,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "concurrentCustomersCannotCreateTwoActiveHoldsForOneSeat",
+      "seconds": 0.051,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "ticketQrDigestIsUniqueAndSuccessfulAdmissionIsRecordedOnce",
+      "seconds": 0.029,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "paymentAndRefundAmountAndOperationIdConstraintsAreEnforced",
+      "seconds": 0.023,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "overlappingScreeningsFailButAdjacentAndOtherScreenSchedulesSucceed",
+      "seconds": 0.015,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "databaseHasExpectedConstraintIdentityAndTriggerCounts",
+      "seconds": 0.02,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "criticalPartialUniqueIndexDefinitionsAreInstalled",
+      "seconds": 0.009,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "schemaAndJpaValidationConfigurationAreCorrect",
+      "seconds": 0.007,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "physicalSeatCanBeOfferedByAnotherScreening",
+      "seconds": 0.012,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "duplicateActiveHoldsAndBookingSeatAllocationsAreRejected",
+      "seconds": 0.016,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "releasedExpiredHoldDoesNotPermanentlyBlockItsSeat",
+      "seconds": 0.015,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "postgresConnectionAndFlywayMigrationAreAvailable",
+      "seconds": 0.037,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "uniqueEmailKeyAndCheckConstraintsAreEnforced",
+      "seconds": 0.016,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "invalidForeignKeysAndCompositeScreenSeatReferencesAreRejected",
+      "seconds": 0.013,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.DatabaseFoundationIntegrationTests",
+      "name": "requiredPostgresExtensionAndScreeningExclusionAreInstalled",
+      "seconds": 0.007,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "customerLoginProfilePasswordChangeAndLogoutUseARevocableSession",
+      "seconds": 1.692,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "browserCsrfSessionTokenAndHeaderAllowStateChangingRequest",
+      "seconds": 0.055,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "invalidEmailAndWeakPasswordAreRejected",
+      "seconds": 0.026,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "customerCannotAccessAdministrativeRoutesAndSuperAdminCanListBranches",
+      "seconds": 0.188,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "csrfTokenIsRotatedAfterCustomerLogin",
+      "seconds": 0.087,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "staffAndCustomerCredentialsCannotCrossPortals",
+      "seconds": 0.147,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "legacyPasswordUpgradeOnlyFollowsSuccessfulAuthentication",
+      "seconds": 0.392,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "unknownEmailAndWrongPasswordReturnTheSameSafeAuthenticationFailure",
+      "seconds": 0.119,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "fiveFailuresTemporarilyBlockLogin",
+      "seconds": 0.255,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "registrationNormalizesEmailHashesPasswordAndRejectsDuplicate",
+      "seconds": 0.115,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.IdentityIntegrationTests",
+      "name": "branchAdminRequiresSecondFactorAndCannotCrossBranchOrKeepRevokedAccess",
+      "seconds": 0.141,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.admin.BackupMigrationTests",
+      "name": "encryptedArchivePassesRealRestoreListAndMatchesChecksum",
+      "seconds": 0.708,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.admin.BackupMigrationTests",
+      "name": "dumpFailureBlocksMigration",
+      "seconds": 0.012,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "freeBookingCancellationCreatesNoRefund",
+      "seconds": 0.151,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationRejectsScreeningWhenMovieIsInactive",
+      "seconds": 0.069,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "demoDataIsIdempotentScopedAndUpcomingTitlesAreNotScheduled",
+      "seconds": 1.175,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "reassignChecksCurrentMembershipEvenForExistingSession",
+      "seconds": 0.064,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "checkoutRequiresCsrfAndSupportsHttpReplay",
+      "seconds": 0.084,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "showCancellationNotifiesAndAudits",
+      "seconds": 0.066,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "customerCannotReleaseAnotherCustomersHoldThroughHttp",
+      "seconds": 0.068,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "confirmedLegacyBookingReopensWithoutReplacingTheTicket",
+      "seconds": 0.075,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdEndpointsRejectAnonymousAndNonCustomerRoles",
+      "seconds": 0.023,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "simultaneousPaymentKeysCannotSellTheSameHoldTwice",
+      "seconds": 0.06,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "showStartOverridesAnUnexpiredHold",
+      "seconds": 0.031,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "cheaperTransferRefundsDifferenceAndOnlyDestinationQrWorks",
+      "seconds": 0.145,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "equalTransferSkipsAdjustment",
+      "seconds": 0.111,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "conflictingReplacementLeavesOriginalHoldAndInventoryUnchanged",
+      "seconds": 0.037,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "policyReviewIsPairedVersionedAndAudited",
+      "seconds": 0.02,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "createsExclusiveCustomerHoldAndReleasesIt",
+      "seconds": 0.029,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "rejectsStaleRevision",
+      "seconds": 0.012,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "cancellationRefundsOnceAndInvalidatesCopies",
+      "seconds": 0.073,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationRequiresCsrfToken",
+      "seconds": 0.023,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "heldSeatCannotBeBlocked",
+      "seconds": 0.023,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "failedOrExpiredMoveDoesNotReserveSeatsOrReplaceOriginal",
+      "seconds": 0.139,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "bookedShowCannotMove",
+      "seconds": 0.02,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "emailVerificationAndResetLinksAreSingleUseAndExpire",
+      "seconds": 0.085,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "categoryPricesFollowTheActualSeats",
+      "seconds": 0.028,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "missingPolicyAndChangedInventoryCannotCreateBookings",
+      "seconds": 0.031,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdExpiresAtEarlierOfTenMinutesOrShowStart",
+      "seconds": 0.022,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "onlyOwnerCanRetrieveMatchingQrAndPdfIncludingAfterUse",
+      "seconds": 1.878,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "admissionDuringReviewPreventsReplacement",
+      "seconds": 0.072,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "expiredCheckoutCannotConvertInventory",
+      "seconds": 0.028,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "replacingHoldKeepsOriginalDeadlineAndReleasesOldSeat",
+      "seconds": 0.029,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "unavailableDestinationPreservesOriginal",
+      "seconds": 0.078,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "invitationRequiresOtpAndCannotBeReplayed",
+      "seconds": 0.087,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "verifiedReviewCanBeReportedHiddenAndRestored",
+      "seconds": 0.063,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "replacingHoldAtShowStartCommitsExpiryAndReleasesInventory",
+      "seconds": 0.034,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "simultaneousConfirmationsSettleOnce",
+      "seconds": 0.105,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationIsRejectedAfterScreeningStarts",
+      "seconds": 0.027,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationRejectsScreeningWhenScreenIsInactive",
+      "seconds": 0.032,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "changedPolicyRequiresNewCustomerConfirmation",
+      "seconds": 0.045,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "expiredApprovalsCreateOnlyOneNotice",
+      "seconds": 0.075,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "unfamiliarBrowserAlertsOnlyTheCustomer",
+      "seconds": 0.015,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "replacingExpiredHoldCommitsExpiryAndReleasesInventory",
+      "seconds": 0.031,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationRejectsScreeningWhenCinemaBranchIsInactive",
+      "seconds": 0.027,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "scannerRequiresAssignmentCsrfAndMatchingScreening",
+      "seconds": 0.066,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "supportIsScopedAndRepliesReachOwner",
+      "seconds": 0.06,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "inactiveSeatRemainsVisibleAsBlockedAndCannotBeHeld",
+      "seconds": 0.021,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "declinedAttemptPreservesDeadlineAndRetryConfirmsExactlyOnce",
+      "seconds": 0.034,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "customerCanReplaceOwnHoldThroughHttpWithoutResettingExpiry",
+      "seconds": 0.041,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "transferRejectionKeepsSourceAndRecordsReason",
+      "seconds": 0.073,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "customerCanCreateAndReleaseHoldThroughHttpWithSessionAndCsrf",
+      "seconds": 0.035,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "overlapRejectedByPostgres",
+      "seconds": 0.017,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "concurrentCustomersCannotHoldTheSameSeat",
+      "seconds": 0.038,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "revokedPaymentAndEndedScreeningDoNotConsumeTicket",
+      "seconds": 0.043,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "positiveDifferenceChargesOnlyOnceAndReplacementCanBeRefunded",
+      "seconds": 0.104,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "publicScheduleShowsBranchCopyAndOmitsUnavailableBranches",
+      "seconds": 0.054,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "expiredHoldReturnsSeatToInventory",
+      "seconds": 0.027,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "invitationDeliveryFailureIsLoggedWithoutSendingCredentials",
+      "seconds": 0.017,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "groupCheckoutIssuesIndependentSingleUseTickets",
+      "seconds": 0.035,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "cutoffsCannotCoincide",
+      "seconds": 0.01,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "releasingUnknownOrAlreadyReleasedHoldReturnsSafeStatus",
+      "seconds": 0.033,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "superAdminSeesStaffAndScheduleCanBeCreatedThroughHttp",
+      "seconds": 0.059,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "invalidHoldPayloadsAreRejectedOverHttpWithoutInventoryMutation",
+      "seconds": 0.042,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdLimitAndDuplicateSeatIdsAreRejected",
+      "seconds": 0.011,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdExpiryHonors599600And601SecondBoundaries",
+      "seconds": 0.045,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "customerAndModerationHttpBoundaries",
+      "seconds": 0.069,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "checkoutRejectsWrongOwnerAndChangedPayload",
+      "seconds": 0.031,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "branchReportsAreScopedAndPlatformMetricsRun",
+      "seconds": 0.034,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "twoScannersCanAdmitOnlyOnce",
+      "seconds": 0.057,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "staleCopiesCannotAdmitCancelledOrSupersededTickets",
+      "seconds": 0.045,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "deactivateRevokesExistingSession",
+      "seconds": 0.022,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "holdCreationRejectsScreeningWhenCityIsInactive",
+      "seconds": 0.025,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "foreignScreenIsNotAccessibleByGuessingId",
+      "seconds": 0.011,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "releasingAnExpiredHoldMarksItExpiredAndFreesItsSeats",
+      "seconds": 0.019,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "usesDurationAllowsAdjacentShowsAndBuildsPerShowInventory",
+      "seconds": 0.018,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "requiresRoleAndCsrfAndRejectsNegativePrices",
+      "seconds": 0.021,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.cinema.CinemaIntegrationTests",
+      "name": "showStartExpiresActiveHoldAndReleasesSeat",
+      "seconds": 0.017,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.dev.DemoAdminBootstrapIntegrationTests",
+      "name": "fourPortfolioAdminsAreActiveCanCompleteTotpLoginAndStayInTheirBranch",
+      "seconds": 1.042,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.dev.DemoAdminBootstrapIntegrationTests",
+      "name": "bootstrapRejectsDuplicateOrIncompleteAdminCredentialsBeforeWritingAccounts",
+      "seconds": 0.01,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "validatesRequiredMovieFieldsTrailerAndDuplicateActiveRecords",
+      "seconds": 0.167,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "posterUploadValidatesImagePersistsBytesAndServesSafeContentType",
+      "seconds": 0.408,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "flywayV3AddsMovieMetadataAndPosterPersistence",
+      "seconds": 0.026,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "onlySuperAdminsCanManageMoviesWhileCustomersCanBrowse",
+      "seconds": 0.05,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "superAdminCanCreateReadUpdateDeactivateAndReactivateMovie",
+      "seconds": 0.073,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "publicCatalogueSearchFiltersSortsAndClearsByReturningActiveMovies",
+      "seconds": 0.041,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MovieCatalogueIntegrationTests",
+      "name": "scheduledMovieCannotBeDeactivatedButRemainsPersisted",
+      "seconds": 0.023,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MoviePosterServiceTests",
+      "name": "rejectsEmptyMalformedUnsupportedAndOversizedPosters",
+      "seconds": 0.008,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.MoviePosterServiceTests",
+      "name": "detectsActualPngAndJpegFormatsInsteadOfTrustingUploadHeaders",
+      "seconds": 0.106,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "managedSearchIncludesInactiveAndNormalizesSort",
+      "seconds": 0.112,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "browseNormalizesNullBlankAndTrimmedFilters",
+      "seconds": 0.021,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "malformedNonHttpsAndUserInfoTrailerBranchesRejected",
+      "seconds": 0.006,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "invalidSortRejectedBeforeRepositoryAccess",
+      "seconds": 0.003,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "activeAndManagedMissingRecordsThrow",
+      "seconds": 0.009,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "scheduledMovieDurationChangeBlockedBeforeWrite",
+      "seconds": 0.008,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "duplicateMovieRejectedBeforeInsert",
+      "seconds": 0.004,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "deactivationOfScheduledMovieBlockedAndReactivationAllowed",
+      "seconds": 0.005,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.movie.QaMovieBranchTests",
+      "name": "validHttpsAndBlankOptionalTrailerProceed",
+      "seconds": 0.004,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "normalizesBase32WhitespaceCaseAndPadding",
+      "seconds": 0.001,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "encryptedSecretUsesFreshNonceAndRoundTrips",
+      "seconds": 0.002,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "rejectsTruncatedAndModifiedCiphertext",
+      "seconds": 0.007,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "rejectsNullEmptyAndNonNumericCodesBeforeDecoding",
+      "seconds": 0.002,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "permitsAdjacentWindowsOnly",
+      "seconds": 0.003,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "rejectsInvalidOrInsufficientSecret",
+      "seconds": 0.002,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.QaTotpBranchTests",
+      "name": "rejectsInvalidEncryptionKeyEncodingAndLength",
+      "seconds": 0.001,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.TotpServiceTests",
+      "name": "verifiesRfc6238SixDigitTotpCode",
+      "seconds": 0.002,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.TotpServiceTests",
+      "name": "encryptsAndDecryptsAuthenticatorSecrets",
+      "seconds": 0.003,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "classname": "com.booktix.security.TotpServiceTests",
+      "name": "rejectsIncorrectOrMalformedTotpCode",
+      "seconds": 0.002,
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

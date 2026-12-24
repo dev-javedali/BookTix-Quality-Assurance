@@ -1,0 +1,77 @@
+name: BookTix White Box JUnit JaCoCo
+on:
+  push:
+    branches: [qa/white-box-testing]
+    paths:
+      - 'docs/white-box-testing/**'
+      - '.github/workflows/whitebox-jacoco.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  whitebox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: booktix_b06_test
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: disposable-junit-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U booktix_qa -d booktix_b06_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB: booktix_b06_test
+      POSTGRES_USER: booktix_qa
+      POSTGRES_PASSWORD: disposable-junit-only
+      PGPASSWORD: disposable-junit-only
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/booktix_b06_test
+      APP_SHA: ae564d473cada21307c3b7777922ad12933b4bc0
+      BOOKTIX_QA_DISPOSABLE: 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: dev-javedali/BookTix-Application
+          ref: ae564d473cada21307c3b7777922ad12933b4bc0
+          path: application
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: application/backend/pom.xml
+      - name: Validate disposable test database and install QA tests
+        run: |
+          set -euo pipefail
+          test "$(git -C application rev-parse HEAD)" = "$APP_SHA"
+          test "$BOOKTIX_QA_DISPOSABLE" = true
+          test "$(psql -XqAt -h localhost -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c 'SELECT current_database()')" = booktix_b06_test
+          cp -R docs/white-box-testing/java/com application/backend/src/test/java/
+      - name: Execute JUnit with JaCoCo instrumentation
+        working-directory: application/backend
+        run: bash ./mvnw -B clean org.jacoco:jacoco-maven-plugin:0.8.14:prepare-agent test
+      - name: Generate JaCoCo XML and HTML
+        if: always()
+        working-directory: application/backend
+        run: bash ./mvnw -B org.jacoco:jacoco-maven-plugin:0.8.14:report
+      - name: Summarize executed tests and coverage
+        if: always()
+        run: python docs/white-box-testing/summarize.py application/backend/target whitebox-evidence
+      - name: Upload measured white box evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: booktix-whitebox-evidence
+          path: |
+            application/backend/target/surefire-reports/
+            application/backend/target/site/jacoco/
+            whitebox-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
