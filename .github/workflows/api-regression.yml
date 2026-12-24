@@ -67,10 +67,30 @@ jobs:
         working-directory: application/backend
         run: bash ./mvnw -B -DskipTests package
       - name: Start local backend and wait for readiness
+        env:
+          QA_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           mkdir -p qa-evidence
           test "$(git -C application rev-parse HEAD)" = "$APP_SHA"
+          # Use the service's own PostgreSQL 17 client binaries. They receive
+          # the exact arguments from BookTix, and run only in the disposable container.
+          test -n "$QA_POSTGRES_CONTAINER"
+          mkdir -p "$RUNNER_TEMP/booktix-qa-pg"
+          cat > "$RUNNER_TEMP/booktix-qa-pg/pg-tool" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          tool="$(basename "$0")"
+          case "$tool" in pg_dump|pg_restore|createdb|dropdb) ;; *) exit 2 ;; esac
+          exec docker exec -i -e PGPASSWORD "$QA_POSTGRES_CONTAINER" "$tool" "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/booktix-qa-pg/pg-tool"
+          for tool in pg_dump pg_restore createdb dropdb; do ln -s pg-tool "$RUNNER_TEMP/booktix-qa-pg/$tool"; done
+          export PG_DUMP_PATH="$RUNNER_TEMP/booktix-qa-pg/pg_dump"
+          export PG_RESTORE_PATH="$RUNNER_TEMP/booktix-qa-pg/pg_restore"
+          export CREATEDB_PATH="$RUNNER_TEMP/booktix-qa-pg/createdb"
+          export DROPDB_PATH="$RUNNER_TEMP/booktix-qa-pg/dropdb"
+          export BOOKTIX_BACKUP_DIR="$RUNNER_TEMP/booktix-qa-backups"
           java -jar application/backend/target/booktix-backend-0.0.1-SNAPSHOT.jar > qa-evidence/backend.log 2>&1 &
           echo $! > qa-evidence/backend.pid
           for i in $(seq 1 90); do

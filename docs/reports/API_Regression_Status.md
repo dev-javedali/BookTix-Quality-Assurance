@@ -12,3 +12,11 @@ The current `CheckoutService.pay` selects only ACTIVE hold lines but compares th
 
 ## Verification
 Review the run artifact `booktix-api-evidence` for case-level outcomes. FAIL and BLOCKED cases must be investigated. Technical QA suite completion is distinct from release acceptance.
+
+## Independent run 1 — actual evidence
+- QA commit `63e83c7e72ad8b8e242fafddf9531356b56a747b`; application commit pinned above.
+- [GitHub Actions run 51649374336](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/51649374336): backend build, startup and synthetic database seed all succeeded; API regression failed with 109 PASS, 9 FAIL, 1 BLOCKED.
+- [Evidence artifact 17794640873](https://github.com/dev-javedali/BookTix-Quality-Assurance/actions/runs/51649374336/artifacts/17794640873); console-derived case summary is committed in `API_Regression_Run_51649374336.csv`.
+- `API-PAY-01` reproduced checkout-after-replacement: expected 200, received 409. Product defect confirmed in disposable QA.
+- Other negative paths returned 403 rather than the expected 400/404/409/503. The isolated rerun separates those cases to distinguish contract failures and ensure boundary/cleanup tests are not blocked by earlier failures.
+- Updated runner adds positive backup/restore tests and splits grouped assertions to retain independent case results. No product assertions have been relaxed; the rerun is pending.

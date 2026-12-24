@@ -40,7 +40,7 @@ class Client {
       headers['X-CSRF-TOKEN']=options.csrf==='bad'?'invalid-qa-token':this.token;
     const start=Date.now();
     const res=await fetch(base+p+path,{method,headers,body:body===undefined?undefined:body instanceof FormData?body:JSON.stringify(body),
-      redirect:'manual',signal:AbortSignal.timeout(15000)});
+      redirect:'manual',signal:AbortSignal.timeout(options.timeout||15000)});
     for (const cookie of res.headers.getSetCookie()) {
       const [name,value]=cookie.split(';',1)[0].split('=');
       if (!value || /max-age=0/i.test(cookie)) this.cookies.delete(name); else this.cookies.set(name,value);
@@ -49,7 +49,16 @@ class Client {
     const bytes=Buffer.from(await res.arrayBuffer());
     const event={actor:this.name,method,path,status:res.status,expected:status,ms:Date.now()-start};
     current?.requests.push(event);
-    assert((Array.isArray(status)?status:[status]).includes(res.status),method+' '+path+' expected '+status+' got '+res.status);
+    const allowed=(Array.isArray(status)?status:[status]).includes(res.status);
+    if (!allowed || options.observe) {
+      let parsed=null;
+      if(type.includes('json')) { try { parsed=JSON.parse(bytes.toString('utf8')); } catch {} }
+      if(parsed?.message==='You are not authorized to perform this action') event.errorKind='authorization-denial';
+      else if(parsed?.message==='Authentication is required') event.errorKind='authentication-required';
+      else if(parsed?.message==='Request validation failed') event.errorKind='validation';
+      if(options.observe) return {status:res.status,value:parsed?.data,errorKind:event.errorKind};
+      assert(allowed,method+' '+path+' expected '+status+' got '+res.status+(event.errorKind?' ('+event.errorKind+')':''));
+    }
     if (options.binary) {
       assert(type.startsWith(options.binary),'Unexpected binary MIME type');
       assert(bytes.length>8,'Empty binary response');
@@ -130,19 +139,50 @@ try {
   await run('API-ID-12','Recovery codes are generated and one-time',async()=>{const codes=(await superAdmin.call('POST','/admin/recovery-codes',200)).codes;assert.equal(codes.length,10);const recover=new Client('synthetic recovery');await recover.csrf();await recover.call('POST','/auth/staff/login',200,{email:adminEmail,password:process.env.BOOKTIX_DEMO_ADMIN_PASSWORD});await recover.csrf();await recover.call('POST','/auth/recovery/verify',200,{code:codes[0]});const repeat=new Client('synthetic recovery replay');await repeat.csrf();await repeat.call('POST','/auth/staff/login',200,{email:adminEmail,password:process.env.BOOKTIX_DEMO_ADMIN_PASSWORD});await repeat.csrf();await repeat.call('POST','/auth/recovery/verify',401,{code:codes[0]});},['API-ID-10']);
   await run('API-HOLD-01','Anonymous and wrong-role hold rejected',async()=>{await guest.csrf();await create(guest,[sid(1)],show,401);await create(staff,[sid(1)],show,403);},['API-ID-11']);
   await run('API-HOLD-02','Missing and incorrect CSRF rejected',async()=>{await A.call('POST',newHold,403,{seatIds:[sid(1)]},{csrf:false});await A.call('POST',newHold,403,{seatIds:[sid(1)]},{csrf:'bad'});assert.equal(await state(1),'AVAILABLE');},['API-ID-06']);
-  await run('API-HOLD-03','Invalid seat arrays incl 13 and duplicate IDs',async()=>{for(const ids of [[],null,[0],[-1],[null],[sid(1),sid(1)],Array.from({length:13},(_,i)=>sid(i+1))]) await create(A,ids,show,400);assert.equal(await state(1),'AVAILABLE');},['API-ID-06']);
+  await run('API-HOLD-03','Empty and null seat arrays rejected',async()=>{for(const ids of [[],null])await create(A,ids,show,400);assert.equal(await state(1),'AVAILABLE');},['API-ID-06']);
+  await run('API-HOLD-03A','Zero, negative and null seat IDs rejected',async()=>{for(const ids of [[0],[-1],[null]])await create(A,ids,show,400);assert.equal(await state(1),'AVAILABLE');},['API-ID-06']);
+  await run('API-HOLD-03B','Duplicate seat IDs rejected without mutation',async()=>{try {await create(A,[sid(1),sid(1)],show,400);}finally {assert.equal(await state(1),'AVAILABLE');}},['API-ID-06']);
+  await run('API-HOLD-03C','13 distinct seat IDs rejected',async()=>{await create(A,Array.from({length:13},(_,i)=>sid(i+1)),show,400);assert.equal(await state(1),'AVAILABLE');},['API-ID-06']);
   await run('API-HOLD-04','Hold 1 standard + 1 VIP; exact 600s server deadline',async()=>{const h=await create(A,[sid(1),sid(2)]);holdA=h.holdId;assert.equal(h.total,2400);assert.equal(h.seatIds.length,2);assert.equal(await state(1),'HELD');assert.equal(sql('SELECT extract(epoch FROM expires_at-created_at)::int FROM seat_hold WHERE hold_id='+qnum(holdA)),'600');retained=h.expiresAt;},['API-ID-06']);
-  await run('API-HOLD-05','No partial reservation: blocked, booked, foreign, held',async()=>{for(const n of [sid(16),sid(15),900101,sid(1)]) {await create(B,[sid(4),n],show,409);assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-04','API-ID-07']);
+  await run('API-HOLD-05','Blocked seat rejected with no partial reservation',async()=>{try{await create(B,[sid(4),sid(16)],show,409);}finally{assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-04','API-ID-07']);
+  await run('API-HOLD-05A','Booked seat rejected with no partial reservation',async()=>{try{await create(B,[sid(4),sid(15)],show,409);}finally{assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-04','API-ID-07']);
+  await run('API-HOLD-05B','Foreign-screen seat rejected with no partial reservation',async()=>{try{await create(B,[sid(4),900101],show,409);}finally{assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-04','API-ID-07']);
+  await run('API-HOLD-05C','Already-held seat rejected with no partial reservation',async()=>{try{await create(B,[sid(4),sid(1)],show,409);}finally{assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-04','API-ID-07']);
   await run('API-HOLD-06','Hold update preserves ID/deadline, releases omitted seat',async()=>{const h=await A.call('PUT',holdPath(qnum(holdA)),200,{seatIds:[sid(2),sid(3)]});assert.equal(h.holdId,holdA);assert.equal(h.expiresAt,retained);assert.equal(h.total,2800);assert.equal(await state(1),'AVAILABLE');assert.equal(await state(3),'HELD');},['API-HOLD-04']);
-  await run('API-HOLD-07','Rejected replacement has no partial mutation; owner isolation',async()=>{await B.call('PUT',holdPath(qnum(holdA)),404,{seatIds:[sid(4)]});await release(B,holdA,404);await A.call('PUT',holdPath(holdA),409,{seatIds:[sid(4),sid(16)]});assert.equal(await state(2),'HELD');assert.equal(await state(4),'AVAILABLE');},['API-HOLD-06','API-ID-07']);
+  await run('API-HOLD-07','Cross-owner replacement returns safe not-found',async()=>{try{await B.call('PUT',holdPath(qnum(holdA)),404,{seatIds:[sid(4)]});}finally{assert.equal(await state(2),'HELD');assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-06','API-ID-07']);
+  await run('API-HOLD-07A','Cross-owner release returns safe not-found',async()=>{try{await release(B,holdA,404);}finally{assert.equal(await state(2),'HELD');}},['API-HOLD-06','API-ID-07']);
+  await run('API-HOLD-07B','Rejected replacement is atomic',async()=>{try{await A.call('PUT',holdPath(holdA),409,{seatIds:[sid(4),sid(16)]});}finally{assert.equal(await state(2),'HELD');assert.equal(await state(4),'AVAILABLE');}},['API-HOLD-06']);
   await run('API-PAY-01','Checkout after replacement uses only current active hold lines',async()=>{const key=randomUUID();const r=await checkout(A,holdA,key);assert(r.bookingId>0);assert.equal(r.total,2800);assert.equal(sql('SELECT count(*) FROM booking_seat WHERE booking_id='+qnum(r.bookingId)),'2');},['API-HOLD-06']);
-  await run('API-HOLD-08','Release active or verify converted hold; unknown/non-active',async()=>{const s=sql('SELECT status FROM seat_hold WHERE hold_id='+qnum(holdA));if(s==='ACTIVE'){await release(A,holdA);assert.equal(await state(2),'AVAILABLE');}else assert.equal(s,'CONVERTED');await release(A,holdA,409);await release(A,missing,404);},['API-HOLD-04']);
+  await run('API-HOLD-08','Release active or verify converted hold, and update inventory',async()=>{const s=sql('SELECT status FROM seat_hold WHERE hold_id='+qnum(holdA));if(s==='ACTIVE'){await release(A,holdA);assert.equal(await state(2),'AVAILABLE');}else assert.equal(s,'CONVERTED');},['API-HOLD-04']);
+  await run('API-HOLD-08A','Already non-active hold returns conflict',async()=>{await release(A,holdA,409);},['API-HOLD-08']);
+  await run('API-HOLD-08B','Unknown hold returns not-found',async()=>{await release(A,missing,404);},['API-ID-06']);
   await run('API-HOLD-09','12-seat boundary accepted atomically',async()=>{const seats=Array.from({length:14},(_,i)=>sid(i+1));const rows=await guest.call('GET',inventory,200);const available=seats.filter(n=>rows.some(r=>r.seat_id===n&&r.state==='AVAILABLE')).slice(0,12);assert.equal(available.length,12);const h=await create(B,available);assert.equal(h.seatIds.length,12);await release(B,h.holdId);},['API-HOLD-08','API-ID-07']);
-  await run('API-HOLD-10','Two independent sessions compete for one seat',async()=>{const results=await Promise.all([create(A,[sid(5)],show,[200,409]),create(B,[sid(5)],show,[200,409])]);const winners=results.map((r,i)=>({r,i})).filter(x=>x.r?.holdId);assert.equal(winners.length,1);raceH=winners[0].r.holdId;assert.equal(sql('SELECT count(*) FROM hold_line l JOIN seat_hold h USING(hold_id) WHERE h.screening_id=900001 AND h.status=\'ACTIVE\' AND l.status=\'ACTIVE\' AND l.seat_id=900005'),'1');await release(winners[0].i?B:A,raceH);},['API-ID-06','API-ID-07']);
+  await run('API-HOLD-10','Two independent sessions compete for one seat; loser returns conflict',async()=>{
+    const clients=[A,B];
+    const results=await Promise.all(clients.map(c=>c.call('POST',newHold,[200,409],{seatIds:[sid(5)]},{observe:true})));
+    const winners=results.map((r,i)=>({r,i})).filter(x=>x.r.status===200&&x.r.value?.holdId);
+    try {
+      assert.equal(winners.length,1);
+      raceH=winners[0].r.value.holdId;
+      assert.equal(sql('SELECT count(*) FROM hold_line l JOIN seat_hold h USING(hold_id) WHERE h.screening_id=900001 AND h.status=\'ACTIVE\' AND l.status=\'ACTIVE\' AND l.seat_id=900005'),'1');
+      assert.deepEqual(results.map(x=>x.status).sort((a,b)=>a-b),[200,409],'Race loser must receive 409; observed '+results.map(x=>x.status).join(','));
+    } finally { for(const w of winners)await release(clients[w.i],w.r.value.holdId); }
+  },['API-ID-06','API-ID-07']);
   await run('API-HOLD-11','Direct DELETE expired hold; inventory restored; DB lifecycle',async()=>{const h=await create(A,[sid(6)]);expire(h.holdId);await release(A,h.holdId);assert.equal(sql('SELECT status FROM seat_hold WHERE hold_id='+qnum(h.holdId)),'EXPIRED');assert.equal(await state(6),'AVAILABLE');assert.equal(sql('SELECT status FROM hold_line WHERE hold_id='+h.holdId),'RELEASED');},['API-ID-06']);
-  await run('API-HOLD-12','Expired replacement rejects and releases; start cap and started rejection',async()=>{const h=await create(A,[sid(7)]);expire(h.holdId);await A.call('PUT',holdPath(h.holdId),409,{seatIds:[sid(8)]});assert.equal(await state(7),'AVAILABLE');const near=await create(B,[sid(8)],900004);assert.equal(sql('SELECT (h.expires_at=s.starts_at)::text FROM seat_hold h JOIN screening s USING(screening_id) WHERE h.hold_id='+qnum(near.holdId)),'true');await release(B,near.holdId);await create(A,[sid(1)],900003,404);},['API-ID-06','API-ID-07']);
+  await run('API-HOLD-12','Expired replacement returns conflict and clears old seat',async()=>{const h=await create(A,[sid(7)]);expire(h.holdId);try{await A.call('PUT',holdPath(h.holdId),409,{seatIds:[sid(8)]});}finally{assert.equal(await state(7),'AVAILABLE');assert.equal(sql('SELECT status FROM seat_hold WHERE hold_id='+qnum(h.holdId)),'EXPIRED');}},['API-ID-06']);
+  await run('API-HOLD-13','Hold expiry is capped by screening start',async()=>{const near=await create(B,[sid(8)],900004);assert.equal(sql('SELECT (h.expires_at=s.starts_at)::text FROM seat_hold h JOIN screening s USING(screening_id) WHERE h.hold_id='+qnum(near.holdId)),'true');await release(B,near.holdId);},['API-ID-07']);
+  await run('API-HOLD-14','Create hold after show start returns not-found',async()=>{await create(A,[sid(1)],900003,404);},['API-ID-06']);
+  await run('API-HOLD-15','Show-start expiry releases inventory even before original deadline',async()=>{
+    const h=await create(B,[sid(8)],900004);
+    sql("UPDATE screening SET starts_at=now()-interval '1 second',ends_at=now()+interval '90 minutes' WHERE screening_id=900004");
+    assert.deepEqual(await guest.call('GET','/showtimes/900004/seats',200),[]);
+    assert.equal(sql('SELECT status FROM seat_hold WHERE hold_id='+qnum(h.holdId)),'EXPIRED');
+    assert.equal(sql('SELECT state FROM screening_seat WHERE screening_id=900004 AND seat_id=900008'),'AVAILABLE');
+  },['API-HOLD-13']);
   await run('API-PAY-02','Payment decline, replay, mismatched key and approval',async()=>{const h=await create(A,[sid(9)]);const key=randomUUID();const declined=await checkout(A,h.holdId,key,'DECLINE');assert.equal(declined.bookingId,null);assert.equal(await state(9),'HELD');assert.deepEqual(await checkout(A,h.holdId,key,'DECLINE'),declined);await checkout(A,h.holdId,key,'APPROVE',branch,409);await checkout(B,h.holdId,randomUUID(),'APPROVE',branch,404);const k=randomUUID();const result=await checkout(A,h.holdId,k);booking=result.bookingId;assert(booking>0);assert.equal(result.total,800);assert.equal(result.currency,'PKR');assert.deepEqual(await checkout(A,h.holdId,k),result);assert.equal(await state(9),'BOOKED');assert.equal(sql('SELECT count(*) FROM payment WHERE booking_id='+qnum(booking)),'1');},['API-ID-06','API-ID-07']);
-  await run('API-PAY-03','Missing key, wrong branch, expired hold safely denied',async()=>{const h=await create(A,[sid(10)]);await A.call('POST',holdPath(h.holdId)+'/checkout',400,{branchId:branch,simulation:'APPROVE'});await checkout(A,h.holdId,randomUUID(),'APPROVE',other,409);expire(h.holdId);await checkout(A,h.holdId,randomUUID(),'APPROVE',branch,409);assert.equal(await state(10),'AVAILABLE');},['API-ID-06']);
+  await run('API-PAY-03','Missing idempotency key returns bad request',async()=>{const h=await create(A,[sid(10)]);try{await A.call('POST',holdPath(h.holdId)+'/checkout',400,{branchId:branch,simulation:'APPROVE'});}finally{await release(A,h.holdId);}},['API-ID-06']);
+  await run('API-PAY-04','Wrong checkout branch returns conflict',async()=>{const h=await create(A,[sid(10)]);try{await checkout(A,h.holdId,randomUUID(),'APPROVE',other,409);}finally{await release(A,h.holdId);}},['API-ID-06']);
+  await run('API-PAY-05','Expired hold checkout denied and seat released',async()=>{const h=await create(A,[sid(10)]);expire(h.holdId);await checkout(A,h.holdId,randomUUID(),'APPROVE',branch,409);assert.equal(await state(10),'AVAILABLE');},['API-ID-06']);
   await run('API-TKT-01','Booking history, QR and PDF signatures; cross-owner denial',async()=>{const list=await A.call('GET','/account/bookings',200);const item=list.find(t=>t.booking===booking);assert(item);bookingSeat=item.seatId;assert.equal(item.bookingStatus,'CONFIRMED');const qr=await A.call('GET','/account/bookings/seats/'+bookingSeat+'/qr',200,undefined,{binary:'image/png'});assert.equal(qr.subarray(0,8).toString('hex'),'89504e470d0a1a0a');const pdf=await A.call('GET','/account/bookings/seats/'+bookingSeat+'/pdf',200,undefined,{binary:'application/pdf'});assert.equal(pdf.subarray(0,5).toString(),'%PDF-');await B.call('GET','/account/bookings/seats/'+bookingSeat+'/qr',404);assert(!(await B.call('GET','/account/bookings',200)).some(t=>t.booking===booking));},['API-PAY-02']);
   await run('API-CARE-01','Support ticket, reply, owner isolation and staff resolution',async()=>{support=await A.call('POST','/account/support',200,{branch,booking,subject:'QA support',message:'Synthetic issue'});await B.call('POST','/account/support/'+support+'/replies',409,{message:'Forbidden user'});await A.call('POST','/account/support/'+support+'/replies',200,{message:'More information'});await staff.call('POST','/admin/branches/'+branch+'/support/'+support+'/replies',200,{message:'QA resolved',status:'RESOLVED'});await A.call('POST','/account/support/'+support+'/replies',409,{message:'After resolution'});const activity=await A.call('GET','/account/activity',200);assert(activity.threads.some(t=>t.support_id===support));const notice=activity.notices[0].notice_id;await B.call('POST','/account/notices/'+notice+'/read',409);await A.call('POST','/account/notices/'+notice+'/read',200);},['API-PAY-02','API-ID-11']);
   await run('API-CARE-02','Cancellation wrong owner/policy then success and replay',async()=>{await B.call('POST','/account/bookings/'+booking+'/cancel',404,{policy:900001});await A.call('POST','/account/bookings/'+booking+'/cancel',409,{policy:900003});await A.call('POST','/account/bookings/'+booking+'/cancel',200,{policy:900001});await A.call('POST','/account/bookings/'+booking+'/cancel',200,{policy:900001});assert.equal(await state(9),'AVAILABLE');assert.equal(sql('SELECT count(*) FROM refund r JOIN payment p USING(payment_id) WHERE p.booking_id='+qnum(booking)),'1');await A.call('GET','/account/bookings/seats/'+bookingSeat+'/pdf',409);},['API-PAY-02','API-TKT-01']);
@@ -217,9 +257,32 @@ try {
     const id=Number(sql("SELECT account_id FROM account WHERE email_key='qa-invited@booktix.test'"));
     const rev=()=>sql('SELECT revision FROM cinema_branch WHERE branch_id=900001');
     await superAdmin.call('PUT','/admin/cinema/'+branch+'/staff/'+id+'?revision='+rev()+'&assigned=true',200);
+    const otherRev=sql('SELECT revision FROM cinema_branch WHERE branch_id=900002');
+    await superAdmin.call('PUT','/admin/cinema/'+branch+'/staff/'+id+'/move?revision='+rev()+'&destination='+other+'&destinationRevision='+otherRev,200);
+    assert.equal(sql("SELECT branch_id FROM admin_assignment WHERE admin_id="+qnum(id)+" AND status='ACTIVE'"),String(other));
     await superAdmin.call('POST','/admin/cinema/staff/'+id+'/deactivate',200);
     assert.equal(sql('SELECT status FROM account WHERE account_id='+qnum(id)),'SUSPENDED');
   },['API-ID-10']);
+  await run('API-ID-14','Change password, old credential denied, new credential authenticates',async()=>{
+    const changed='QA-alternate-password-2026!';
+    await A.call('POST','/account/password',200,{currentPassword:pass,newPassword:changed});
+    const check=new Client('customer A password check');await check.csrf();
+    await check.call('POST','/auth/login',401,{email:emailA,password:pass});await check.login(emailA,changed);
+    await check.call('POST','/auth/logout',200);
+  },['API-ID-06']);
+  await run('API-OPS-01','Manual encrypted backup and persisted verification status',async()=>{
+    const b=await superAdmin.call('POST','/admin/operations/backups/run',200,undefined,{timeout:60000});
+    assert.equal(sql('SELECT result FROM backup WHERE backup_id='+qnum(b.backupId)),'SUCCESS');
+  },['API-ID-10']);
+  await run('API-OPS-02','Pre-migration encrypted backup',async()=>{
+    const b=await superAdmin.call('POST','/admin/operations/backups/pre-migration',200,undefined,{timeout:60000});
+    assert.equal(sql('SELECT result FROM backup WHERE backup_id='+qnum(b.backupId)),'SUCCESS');
+  },['API-ID-10']);
+  await run('API-OPS-03','Restore drill must report successful persisted restore, no orphan QA database',async()=>{
+    const r=await superAdmin.call('POST','/admin/operations/backups/restore-tests',200,undefined,{timeout:60000});
+    assert.equal(sql("SELECT count(*) FROM pg_database WHERE datname LIKE 'booktix_restore_%'"),'0','Temporary database was not cleaned up');
+    assert.equal(sql('SELECT result FROM restore_test WHERE test_id='+qnum(r.testId)),'SUCCESS','Restore drill did not succeed despite HTTP 200');
+  },['API-OPS-01']);
   // Every protected route receives an independent role-denial request. No business
   // mutations are attempted by this access-control matrix. Use a valid CSRF token.
   await guest.csrf();
