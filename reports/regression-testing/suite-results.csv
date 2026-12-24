@@ -1,0 +1,5 @@
+suite,total,passed,failed,blocked,result
+"Independent API","138","121","17","0","FAIL"
+"Selenium UI","56","55","1","0","FAIL"
+"Backend JUnit","119","119","0","0","PASS"
+"Frontend Node","1","1","0","0","PASS"

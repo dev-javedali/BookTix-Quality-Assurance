@@ -1,0 +1,70 @@
+{
+  "app": "ae564d473cada21307c3b7777922ad12933b4bc0",
+  "qaSha": "e0c4f02d8b161ef1c56b414678d41362fe0db58b",
+  "run": 51662448595,
+  "suites": [
+    {
+      "suite": "Independent API",
+      "total": 138,
+      "passed": 121,
+      "failed": 17,
+      "blocked": 0,
+      "result": "FAIL"
+    },
+    {
+      "suite": "Selenium UI",
+      "total": 56,
+      "passed": 55,
+      "failed": 1,
+      "blocked": 0,
+      "result": "FAIL"
+    },
+    {
+      "suite": "Backend JUnit",
+      "total": 119,
+      "passed": 119,
+      "failed": 0,
+      "blocked": 0,
+      "result": "PASS"
+    },
+    {
+      "suite": "Frontend Node",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "result": "PASS"
+    }
+  ],
+  "total": 314,
+  "passed": 296,
+  "failed": 18,
+  "blocked": 0,
+  "passRate": 94.27,
+  "backendCoverage": {
+    "INSTRUCTION": {
+      "covered": 12474,
+      "missed": 2983
+    },
+    "BRANCH": {
+      "covered": 561,
+      "missed": 373
+    },
+    "LINE": {
+      "covered": 1970,
+      "missed": 455
+    },
+    "COMPLEXITY": {
+      "covered": 564,
+      "missed": 406
+    },
+    "METHOD": {
+      "covered": 408,
+      "missed": 93
+    },
+    "CLASS": {
+      "covered": 109,
+      "missed": 13
+    }
+  }
+}
