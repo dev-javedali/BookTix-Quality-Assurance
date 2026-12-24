@@ -354,17 +354,16 @@ jobs:
       - name: Install locked frontend dependencies
         working-directory: frontend
         run: npm ci
-      - name: Execute frontend tests
-        working-directory: frontend
-        run: |
-          set -o pipefail
-          npm test | tee frontend-tests.tap
       - name: Production frontend build
-        if: always()
         working-directory: frontend
         run: |
           set -o pipefail
           npm run build | tee frontend-build.log
+      - name: Execute frontend tests against built assets
+        working-directory: frontend
+        run: |
+          set -o pipefail
+          npm test | tee frontend-tests.tap
       - name: Upload frontend regression evidence
         if: always()
         uses: actions/upload-artifact@v4
