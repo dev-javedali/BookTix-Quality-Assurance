@@ -1,0 +1,57 @@
+ID,Area,Scenario,Prerequisites,Type
+UI-PUB-01,Public,Home and navigation render,,Automated
+UI-PUB-02,Public,About navigation,UI-PUB-01,Automated
+UI-PUB-03,Public,Contact and support guidance,UI-PUB-01,Automated
+UI-CAT-01,Catalogue,Search returns seeded movie,,Automated
+UI-CAT-02,Catalogue,Unknown title displays empty state,,Automated
+UI-CAT-03,Catalogue,"Genre, language and sort controls",,Automated
+UI-CAT-04,Catalogue,Movie details and back navigation,,Automated
+UI-CAT-05,Catalogue,Clear filters restores catalogue,,Automated
+UI-SHOW-01,Showtimes,Future screening and standard price,,Automated
+UI-SHOW-02,Showtimes,"City, branch and movie filter",,Automated
+UI-SHOW-03,Showtimes,Empty state and clear filters,,Automated
+UI-SHOW-04,Showtimes,Different day lists South cinema,,Automated
+UI-SHOW-05,Showtimes,Guest booking requires sign-in,,Automated
+UI-AUTH-01,Authentication,Reject short registration password,,Automated
+UI-AUTH-02,Authentication,Customer registration succeeds,,Automated
+UI-AUTH-03,Authentication,Duplicate account rejected,UI-AUTH-02,Automated
+UI-AUTH-04,Authentication,Wrong password rejected,UI-AUTH-02,Automated
+UI-AUTH-05,Authentication,Valid customer signs in,UI-AUTH-02,Automated
+UI-AUTH-06,Authentication,Unverified user cannot hold seats,UI-AUTH-05,Automated
+UI-AUTH-07,Authentication,Expired verification link rejected,UI-AUTH-05,Automated
+UI-AUTH-08,Authentication,Valid verification link activates booking,UI-AUTH-05,Automated
+UI-AUTH-09,Authentication,Verification link cannot be reused,UI-AUTH-08,Automated
+UI-ACC-01,Account,Profile edit persists after reload,UI-AUTH-05,Automated
+UI-ACC-02,Account,Active session lists current device,UI-AUTH-05,Automated
+UI-ACC-03,Account,Empty booking history,UI-AUTH-05,Automated
+UI-SEAT-01,Seat map,"Available, booked and blocked seat states",UI-AUTH-08,Automated
+UI-SEAT-02,Seat map,VIP/premium subtotal and remove seat,UI-AUTH-08,Automated
+UI-SEAT-03,Seat map,Maximum twelve seats,UI-AUTH-08,Automated
+UI-HOLD-01,Seat hold,"Hold seats, countdown and confirmation gate",UI-AUTH-08,Automated
+UI-HOLD-02,Seat hold,Release restores inventory,UI-HOLD-01,Automated
+UI-HOLD-03,Seat hold,Replace hold without extending expiry,UI-AUTH-08,Automated
+UI-PAY-01,Checkout,Checkout succeeds after hold replacement,UI-HOLD-03,Automated
+UI-PAY-02,Checkout,Simulated decline retains active hold,UI-AUTH-08,Automated
+UI-PAY-03,Checkout,Retry declined payment successfully,UI-PAY-02,Automated
+UI-PAY-04,Checkout,Fresh hold successfully books and locks seat,UI-AUTH-08,Automated
+UI-TIX-01,Tickets,Confirmed order and PDF control,UI-PAY-04,Automated
+UI-TIX-02,Tickets,QR image loads and hides,UI-TIX-01,Automated
+UI-TIX-03,Tickets,Actual downloaded ticket is PDF,UI-TIX-01,Automated
+UI-CARE-01,Aftercare,Cancel booking and reflect changed status,UI-PAY-04,Automated
+UI-CARE-02,Aftercare,Open branch support request,UI-AUTH-05,Automated
+UI-ACC-04,Account,Change customer password,UI-AUTH-05,Automated
+UI-ACC-05,Account,Sign out protects account,UI-AUTH-05,Automated
+UI-ACC-06,Account,Sign in using updated password,UI-ACC-04; UI-ACC-05,Automated
+UI-ADMIN-01,Admin,Staff password requires second factor,,Automated
+UI-ADMIN-02,Admin,Reject invalid second factor,UI-ADMIN-01,Automated
+UI-ADMIN-03,Admin,Super admin authentication,,Automated
+UI-ADMIN-04,Admin,Super admin can view both branches,UI-ADMIN-03,Automated
+UI-ADMIN-05,Admin,"Operations, cinema, moderation panels",UI-ADMIN-03,Automated
+UI-ADMIN-06,Admin,Create catalogue movie through UI,UI-ADMIN-03,Automated
+UI-ROLE-01,Permissions,Branch admin authenticates with OTP,,Automated
+UI-ROLE-02,Permissions,Assigned branch is accessible,UI-ROLE-01,Automated
+UI-ROLE-03,Permissions,Unassigned branch is denied,UI-ROLE-01,Automated
+UI-ROLE-04,Permissions,Branch admin cannot manage global catalogue,UI-ROLE-01,Automated
+UI-ROLE-05,Permissions,Staff cannot book customer seats,UI-ROLE-01,Automated
+UI-RESP-01,Responsive,Mobile catalogue and showtimes fit viewport,,Automated
+UI-RESP-02,Responsive,Mobile login form fits viewport,,Automated
