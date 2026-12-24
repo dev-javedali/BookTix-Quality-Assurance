@@ -1,0 +1,4 @@
+profile,users,loops,expectedSamples,samples,errors,errorPct,avgMs,p50Ms,p95Ms,p99Ms,maxMs,throughputPerSec,status
+"smoke","1","3","15","15","0","0","9.73","7","25","25","25","12.44","PASS"
+"baseline","10","5","250","250","0","0","3.44","3","6","9","24","55.1","PASS"
+"peak","30","5","750","750","0","0","2.36","2","4","7","21","112.93","PASS"
