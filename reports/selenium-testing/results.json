@@ -1,0 +1,522 @@
+{
+  "applicationSha": "ae564d473cada21307c3b7777922ad12933b4bc0",
+  "qaSha": "db437a51789f13172e81f5e88707f71988b383f9",
+  "runId": "51659925760",
+  "environment": {
+    "northDate": "2026-12-27",
+    "southDate": "2026-12-28",
+    "browser": "159.0.8154.58",
+    "driver": "159.0.8154.59"
+  },
+  "counts": {
+    "PASS": 55,
+    "FAIL": 1,
+    "BLOCKED": 0
+  },
+  "cases": [
+    {
+      "id": "UI-PUB-01",
+      "area": "Public",
+      "title": "Home and navigation render",
+      "status": "PASS",
+      "seconds": 1.14,
+      "detail": "",
+      "evidence": "screenshots/UI-PUB-01-pass.png"
+    },
+    {
+      "id": "UI-PUB-02",
+      "area": "Public",
+      "title": "About navigation",
+      "status": "PASS",
+      "seconds": 0.42,
+      "detail": "",
+      "evidence": "screenshots/UI-PUB-02-pass.png"
+    },
+    {
+      "id": "UI-PUB-03",
+      "area": "Public",
+      "title": "Contact and support guidance",
+      "status": "PASS",
+      "seconds": 0.26,
+      "detail": "",
+      "evidence": "screenshots/UI-PUB-03-pass.png"
+    },
+    {
+      "id": "UI-CAT-01",
+      "area": "Catalogue",
+      "title": "Search returns seeded movie",
+      "status": "PASS",
+      "seconds": 0.98,
+      "detail": "",
+      "evidence": "screenshots/UI-CAT-01-pass.png"
+    },
+    {
+      "id": "UI-CAT-02",
+      "area": "Catalogue",
+      "title": "Unknown title displays empty state",
+      "status": "PASS",
+      "seconds": 0.73,
+      "detail": "",
+      "evidence": "screenshots/UI-CAT-02-pass.png"
+    },
+    {
+      "id": "UI-CAT-03",
+      "area": "Catalogue",
+      "title": "Genre, language and sort controls",
+      "status": "PASS",
+      "seconds": 1.5,
+      "detail": "",
+      "evidence": "screenshots/UI-CAT-03-pass.png"
+    },
+    {
+      "id": "UI-CAT-04",
+      "area": "Catalogue",
+      "title": "Movie details and back navigation",
+      "status": "PASS",
+      "seconds": 1.42,
+      "detail": "",
+      "evidence": "screenshots/UI-CAT-04-pass.png"
+    },
+    {
+      "id": "UI-CAT-05",
+      "area": "Catalogue",
+      "title": "Clear filters restores catalogue",
+      "status": "PASS",
+      "seconds": 1.51,
+      "detail": "",
+      "evidence": "screenshots/UI-CAT-05-pass.png"
+    },
+    {
+      "id": "UI-SHOW-01",
+      "area": "Showtimes",
+      "title": "Future screening and standard price",
+      "status": "PASS",
+      "seconds": 0.33,
+      "detail": "",
+      "evidence": "screenshots/UI-SHOW-01-pass.png"
+    },
+    {
+      "id": "UI-SHOW-02",
+      "area": "Showtimes",
+      "title": "City, branch and movie filter",
+      "status": "PASS",
+      "seconds": 0.55,
+      "detail": "",
+      "evidence": "screenshots/UI-SHOW-02-pass.png"
+    },
+    {
+      "id": "UI-SHOW-03",
+      "area": "Showtimes",
+      "title": "Empty state and clear filters",
+      "status": "PASS",
+      "seconds": 0.38,
+      "detail": "",
+      "evidence": "screenshots/UI-SHOW-03-pass.png"
+    },
+    {
+      "id": "UI-SHOW-04",
+      "area": "Showtimes",
+      "title": "Different day lists South cinema",
+      "status": "PASS",
+      "seconds": 0.25,
+      "detail": "",
+      "evidence": "screenshots/UI-SHOW-04-pass.png"
+    },
+    {
+      "id": "UI-SHOW-05",
+      "area": "Showtimes",
+      "title": "Guest booking requires sign-in",
+      "status": "PASS",
+      "seconds": 0.31,
+      "detail": "",
+      "evidence": "screenshots/UI-SHOW-05-pass.png"
+    },
+    {
+      "id": "UI-AUTH-01",
+      "area": "Authentication",
+      "title": "Reject short registration password",
+      "status": "PASS",
+      "seconds": 1.03,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-01-pass.png"
+    },
+    {
+      "id": "UI-AUTH-02",
+      "area": "Authentication",
+      "title": "Customer registration succeeds",
+      "status": "PASS",
+      "seconds": 1.33,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-02-pass.png"
+    },
+    {
+      "id": "UI-AUTH-03",
+      "area": "Authentication",
+      "title": "Duplicate account rejected",
+      "status": "PASS",
+      "seconds": 1.36,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-03-pass.png"
+    },
+    {
+      "id": "UI-AUTH-04",
+      "area": "Authentication",
+      "title": "Wrong password rejected",
+      "status": "PASS",
+      "seconds": 0.99,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-04-pass.png"
+    },
+    {
+      "id": "UI-AUTH-05",
+      "area": "Authentication",
+      "title": "Valid customer signs in",
+      "status": "PASS",
+      "seconds": 1.03,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-05-pass.png"
+    },
+    {
+      "id": "UI-AUTH-06",
+      "area": "Authentication",
+      "title": "Unverified user cannot hold seats",
+      "status": "PASS",
+      "seconds": 0.4,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-06-pass.png"
+    },
+    {
+      "id": "UI-AUTH-07",
+      "area": "Authentication",
+      "title": "Expired verification link rejected",
+      "status": "PASS",
+      "seconds": 0.83,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-07-pass.png"
+    },
+    {
+      "id": "UI-AUTH-08",
+      "area": "Authentication",
+      "title": "Valid verification link activates booking",
+      "status": "PASS",
+      "seconds": 0.75,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-08-pass.png"
+    },
+    {
+      "id": "UI-AUTH-09",
+      "area": "Authentication",
+      "title": "Verification link cannot be reused",
+      "status": "PASS",
+      "seconds": 0.78,
+      "detail": "",
+      "evidence": "screenshots/UI-AUTH-09-pass.png"
+    },
+    {
+      "id": "UI-ACC-01",
+      "area": "Account",
+      "title": "Profile edit persists after reload",
+      "status": "PASS",
+      "seconds": 1.12,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-01-pass.png"
+    },
+    {
+      "id": "UI-ACC-02",
+      "area": "Account",
+      "title": "Active session lists current device",
+      "status": "PASS",
+      "seconds": 0.37,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-02-pass.png"
+    },
+    {
+      "id": "UI-ACC-03",
+      "area": "Account",
+      "title": "Empty booking history",
+      "status": "PASS",
+      "seconds": 0.27,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-03-pass.png"
+    },
+    {
+      "id": "UI-SEAT-01",
+      "area": "Seat map",
+      "title": "Available, booked and blocked seat states",
+      "status": "PASS",
+      "seconds": 0.77,
+      "detail": "",
+      "evidence": "screenshots/UI-SEAT-01-pass.png"
+    },
+    {
+      "id": "UI-SEAT-02",
+      "area": "Seat map",
+      "title": "VIP/premium subtotal and remove seat",
+      "status": "PASS",
+      "seconds": 0.99,
+      "detail": "",
+      "evidence": "screenshots/UI-SEAT-02-pass.png"
+    },
+    {
+      "id": "UI-SEAT-03",
+      "area": "Seat map",
+      "title": "Maximum twelve seats",
+      "status": "PASS",
+      "seconds": 1.31,
+      "detail": "",
+      "evidence": "screenshots/UI-SEAT-03-pass.png"
+    },
+    {
+      "id": "UI-HOLD-01",
+      "area": "Seat hold",
+      "title": "Hold seats, countdown and confirmation gate",
+      "status": "PASS",
+      "seconds": 1.42,
+      "detail": "",
+      "evidence": "screenshots/UI-HOLD-01-pass.png"
+    },
+    {
+      "id": "UI-HOLD-02",
+      "area": "Seat hold",
+      "title": "Release restores inventory",
+      "status": "PASS",
+      "seconds": 0.66,
+      "detail": "",
+      "evidence": "screenshots/UI-HOLD-02-pass.png"
+    },
+    {
+      "id": "UI-HOLD-03",
+      "area": "Seat hold",
+      "title": "Replace omitted seat; preserve hold ID and expiry",
+      "status": "PASS",
+      "seconds": 2.18,
+      "detail": "",
+      "evidence": "screenshots/UI-HOLD-03-pass.png"
+    },
+    {
+      "id": "UI-PAY-01",
+      "area": "Checkout",
+      "title": "Checkout after seat replacement books only current seats",
+      "status": "FAIL",
+      "seconds": 10.52,
+      "detail": "AssertionError: Timed out waiting for confirmed · PKR 2800.00 | UI: Seat availability changed.",
+      "evidence": "screenshots/UI-PAY-01-fail.png"
+    },
+    {
+      "id": "UI-PAY-02",
+      "area": "Checkout",
+      "title": "Simulated decline retains active hold",
+      "status": "PASS",
+      "seconds": 2.02,
+      "detail": "",
+      "evidence": "screenshots/UI-PAY-02-pass.png"
+    },
+    {
+      "id": "UI-PAY-03",
+      "area": "Checkout",
+      "title": "Retry declined payment successfully",
+      "status": "PASS",
+      "seconds": 0.67,
+      "detail": "",
+      "evidence": "screenshots/UI-PAY-03-pass.png"
+    },
+    {
+      "id": "UI-PAY-04",
+      "area": "Checkout",
+      "title": "Fresh hold successfully books and locks seat",
+      "status": "PASS",
+      "seconds": 2.07,
+      "detail": "",
+      "evidence": "screenshots/UI-PAY-04-pass.png"
+    },
+    {
+      "id": "UI-TIX-01",
+      "area": "Tickets",
+      "title": "Confirmed order and PDF control",
+      "status": "PASS",
+      "seconds": 0.79,
+      "detail": "",
+      "evidence": "screenshots/UI-TIX-01-pass.png"
+    },
+    {
+      "id": "UI-TIX-02",
+      "area": "Tickets",
+      "title": "QR image loads and hides",
+      "status": "PASS",
+      "seconds": 0.73,
+      "detail": "",
+      "evidence": "screenshots/UI-TIX-02-pass.png"
+    },
+    {
+      "id": "UI-TIX-03",
+      "area": "Tickets",
+      "title": "Actual downloaded ticket is PDF",
+      "status": "PASS",
+      "seconds": 1.12,
+      "detail": "",
+      "evidence": "screenshots/UI-TIX-03-pass.png"
+    },
+    {
+      "id": "UI-CARE-01",
+      "area": "Aftercare",
+      "title": "Cancel booking and reflect changed status",
+      "status": "PASS",
+      "seconds": 1.33,
+      "detail": "",
+      "evidence": "screenshots/UI-CARE-01-pass.png"
+    },
+    {
+      "id": "UI-CARE-02",
+      "area": "Aftercare",
+      "title": "Open branch support request",
+      "status": "PASS",
+      "seconds": 1.6,
+      "detail": "",
+      "evidence": "screenshots/UI-CARE-02-pass.png"
+    },
+    {
+      "id": "UI-ACC-04",
+      "area": "Account",
+      "title": "Change customer password",
+      "status": "PASS",
+      "seconds": 0.99,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-04-pass.png"
+    },
+    {
+      "id": "UI-ACC-05",
+      "area": "Account",
+      "title": "Sign out protects account",
+      "status": "PASS",
+      "seconds": 0.82,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-05-pass.png"
+    },
+    {
+      "id": "UI-ACC-06",
+      "area": "Account",
+      "title": "Sign in using updated password",
+      "status": "PASS",
+      "seconds": 0.87,
+      "detail": "",
+      "evidence": "screenshots/UI-ACC-06-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-01",
+      "area": "Admin",
+      "title": "Staff password requires second factor",
+      "status": "PASS",
+      "seconds": 1.14,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-01-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-02",
+      "area": "Admin",
+      "title": "Reject invalid second factor",
+      "status": "PASS",
+      "seconds": 0.77,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-02-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-03",
+      "area": "Admin",
+      "title": "Super admin authentication",
+      "status": "PASS",
+      "seconds": 1.55,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-03-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-04",
+      "area": "Admin",
+      "title": "Super admin can view both branches",
+      "status": "PASS",
+      "seconds": 0.19,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-04-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-05",
+      "area": "Admin",
+      "title": "Operations, cinema, moderation panels",
+      "status": "PASS",
+      "seconds": 0.36,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-05-pass.png"
+    },
+    {
+      "id": "UI-ADMIN-06",
+      "area": "Admin",
+      "title": "Create catalogue movie through UI",
+      "status": "PASS",
+      "seconds": 1.8,
+      "detail": "",
+      "evidence": "screenshots/UI-ADMIN-06-pass.png"
+    },
+    {
+      "id": "UI-ROLE-01",
+      "area": "Permissions",
+      "title": "Branch admin authenticates with OTP",
+      "status": "PASS",
+      "seconds": 1.71,
+      "detail": "",
+      "evidence": "screenshots/UI-ROLE-01-pass.png"
+    },
+    {
+      "id": "UI-ROLE-02",
+      "area": "Permissions",
+      "title": "Assigned branch is accessible",
+      "status": "PASS",
+      "seconds": 0.27,
+      "detail": "",
+      "evidence": "screenshots/UI-ROLE-02-pass.png"
+    },
+    {
+      "id": "UI-ROLE-03",
+      "area": "Permissions",
+      "title": "Unassigned branch is denied",
+      "status": "PASS",
+      "seconds": 0.74,
+      "detail": "",
+      "evidence": "screenshots/UI-ROLE-03-pass.png"
+    },
+    {
+      "id": "UI-ROLE-04",
+      "area": "Permissions",
+      "title": "Branch admin cannot manage global catalogue",
+      "status": "PASS",
+      "seconds": 0.54,
+      "detail": "",
+      "evidence": "screenshots/UI-ROLE-04-pass.png"
+    },
+    {
+      "id": "UI-ROLE-05",
+      "area": "Permissions",
+      "title": "Staff cannot book customer seats",
+      "status": "PASS",
+      "seconds": 0.34,
+      "detail": "",
+      "evidence": "screenshots/UI-ROLE-05-pass.png"
+    },
+    {
+      "id": "UI-RESP-01",
+      "area": "Responsive",
+      "title": "Mobile catalogue and showtimes fit viewport",
+      "status": "PASS",
+      "seconds": 0.51,
+      "detail": "",
+      "evidence": "screenshots/UI-RESP-01-pass.png"
+    },
+    {
+      "id": "UI-RESP-02",
+      "area": "Responsive",
+      "title": "Mobile login form fits viewport",
+      "status": "PASS",
+      "seconds": 0.26,
+      "detail": "",
+      "evidence": "screenshots/UI-RESP-02-pass.png"
+    }
+  ]
+}
