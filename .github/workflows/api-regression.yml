@@ -1,0 +1,109 @@
+name: BookTix independent API regression
+on:
+  push:
+    branches: [qa/api-testing]
+    paths:
+      - 'docs/api-testing/**'
+      - '.github/workflows/api-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: booktix_api_qa
+          POSTGRES_USER: booktix_qa
+          POSTGRES_PASSWORD: disposable-qa-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U booktix_qa -d booktix_api_qa"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB: booktix_api_qa
+      POSTGRES_USER: booktix_qa
+      POSTGRES_PASSWORD: disposable-qa-only
+      BOOKTIX_API_BASE: http://127.0.0.1:8080
+      BOOKTIX_QA_DISPOSABLE: 'true'
+      APP_SHA: ae564d473cada21307c3b7777922ad12933b4bc0
+      SPRING_PROFILES_ACTIVE: dev
+      BOOKTIX_DEMO_ADMIN_SETUP: 'true'
+      BOOKTIX_DEMO_ADMIN_EMAIL: qa-super@booktix.test
+      BOOKTIX_DEMO_ADMIN_ROLE: SUPER_ADMIN
+      BOOKTIX_DEMO_ADMIN_PASSWORD: QA-only-password-2026!
+      BOOKTIX_DEMO_ADMIN_TOTP_SECRET: JBSWY3DPEHPK3PXP
+      BOOKTIX_TOTP_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      BOOKTIX_RECOVERY_CODE_PEPPER: qa-only-recovery-pepper-not-for-production
+      BOOKTIX_TICKET_KEY: qa-only-ticket-key-not-for-production
+      BOOKTIX_BACKUP_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      SESSION_COOKIE_SECURE: 'false'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: dev-javedali/BookTix-Application
+          ref: ae564d473cada21307c3b7777922ad12933b4bc0
+          path: application
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: application/backend/pom.xml
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Validate QA assets
+        run: |
+          node --check docs/api-testing/api-regression.mjs
+          node docs/api-testing/generate-postman.mjs --check
+      - name: Build application at pinned commit
+        working-directory: application/backend
+        run: bash ./mvnw -B -DskipTests package
+      - name: Start local backend and wait for readiness
+        run: |
+          set -euo pipefail
+          mkdir -p qa-evidence
+          test "$(git -C application rev-parse HEAD)" = "$APP_SHA"
+          java -jar application/backend/target/booktix-backend-0.0.1-SNAPSHOT.jar > qa-evidence/backend.log 2>&1 &
+          echo $! > qa-evidence/backend.pid
+          for i in $(seq 1 90); do
+            if curl -fsS --max-time 3 "$BOOKTIX_API_BASE/api/v1/service-status" >/dev/null; then
+              exit 0
+            fi
+            kill -0 "$(cat qa-evidence/backend.pid)" || { tail -80 qa-evidence/backend.log; exit 1; }
+            sleep 2
+          done
+          tail -80 qa-evidence/backend.log
+          exit 1
+      - name: Seed isolated synthetic fixtures
+        run: |
+          export PGPASSWORD="$POSTGRES_PASSWORD"
+          for i in $(seq 1 30); do
+            if test "$(psql -XqAt -h localhost -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM account WHERE email_key='qa-super@booktix.test'" 2>/dev/null)" = 1; then break; fi
+            sleep 2
+          done
+          psql -X -h localhost -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f docs/api-testing/qa-fixtures.sql
+      - name: Run independent real HTTP tests
+        run: node docs/api-testing/api-regression.mjs
+      - name: Upload redacted QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: booktix-api-evidence
+          path: |
+            qa-evidence/report.json
+            qa-evidence/results.csv
+            qa-evidence/backend.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Stop backend
+        if: always()
+        run: |
+          if test -f qa-evidence/backend.pid; then kill "$(cat qa-evidence/backend.pid)" || true; fi
