@@ -395,7 +395,9 @@ def run():
         expect(not located(u,".checkout-actions button",root).is_enabled(),"Checkout without location confirmation enabled")
     r("UI-HOLD-01","Seat hold","Hold seats, countdown and confirmation gate",u,holding,["UI-AUTH-08"])
     def release():
-        root=north(u); btn(u,"Release hold",root); contains(u,"Hold released.",root=root); seat(u,"A01","AVAILABLE",root)
+        root=north(u); btn(u,"Release hold",root)
+        wait(u,lambda _: not root.find_elements(By.CSS_SELECTOR,".hold-summary"),"hold summary removed")
+        seat(u,"A01","AVAILABLE",root); contains(u,"Selected tickets · 0/12",root=root)
     r("UI-HOLD-02","Seat hold","Release restores inventory",u,release,["UI-HOLD-01"])
     def change_hold():
         root=open_map(u); seat(u,"A01","AVAILABLE",root); select_seat(u,"A01",root); hold(u,root,"A02")
@@ -417,7 +419,7 @@ def run():
         root=north(u)
         for e in root.find_elements(By.XPATH,".//button[normalize-space(.)='Release hold']"):
             if e.is_displayed() and e.is_enabled():
-                e.click(); contains(u,"Hold released.",root=root); break
+                e.click(); wait(u,lambda _: not root.find_elements(By.CSS_SELECTOR,".hold-summary"),"cleanup hold summary removed"); break
     # A failed replacement must not block independent fresh-hold checkout.
     try: cleanup()
     except Exception as exc: print("UI_CLEANUP " + str(exc)[:200],flush=True)
